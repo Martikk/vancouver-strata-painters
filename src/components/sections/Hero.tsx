@@ -57,7 +57,9 @@ export default function Hero() {
                 <source src="/video/hero-loop.webm" type="video/webm" />
                 <source src="/video/hero-loop.mp4" type="video/mp4" />
               </video>
-              {/* Reduced motion: the finished building as a still. */}
+              {/* Reduced motion: the finished building as a still. A plain
+                  img because next/image has no optimizer in a static export. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/video/hero-loop-poster.jpg"
                 width={1080}
