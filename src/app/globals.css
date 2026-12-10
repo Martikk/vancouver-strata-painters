@@ -198,7 +198,7 @@
     font-size: var(--text-body);
   }
   .btn:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
   .btn:disabled,
   .btn[aria-disabled="true"] {
@@ -225,8 +225,10 @@
     background: var(--color-accent);
     color: #fff;
   }
-  .btn-primary:hover:not(:disabled) {
-    background: var(--color-accent-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover:not(:disabled) {
+      background: var(--color-accent-hover);
+    }
   }
   .btn-primary:active:not(:disabled) {
     background: var(--color-accent-active);
@@ -236,9 +238,11 @@
     border-color: var(--color-line-strong);
     color: var(--color-ink);
   }
-  .btn-secondary:hover:not(:disabled) {
-    border-color: var(--color-brand);
-    color: var(--color-brand);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--color-brand);
+      color: var(--color-brand);
+    }
   }
   .btn-secondary:active:not(:disabled) {
     background: var(--color-brand-tint);
@@ -247,17 +251,21 @@
     background: transparent;
     color: var(--color-brand);
   }
-  .btn-ghost:hover:not(:disabled) {
-    background: var(--color-brand-tint);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--color-brand-tint);
+    }
   }
   .btn-inverse {
     background: transparent;
     border-color: rgb(255 255 255 / 0.55);
     color: #fff;
   }
-  .btn-inverse:hover:not(:disabled) {
-    background: rgb(255 255 255 / 0.12);
-    border-color: #fff;
+  @media (hover: hover) and (pointer: fine) {
+    .btn-inverse:hover:not(:disabled) {
+      background: rgb(255 255 255 / 0.12);
+      border-color: #fff;
+    }
   }
 
   /* Text link ---------------------------------------------------- */
@@ -269,8 +277,10 @@
     text-underline-offset: 0.2em;
     transition: text-decoration-color var(--dur-1) linear;
   }
-  .link:hover {
-    text-decoration-color: currentColor;
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
   }
   .link:active {
     color: var(--color-brand-deep);
@@ -309,7 +319,7 @@
     pointer-events: none;
     transition: opacity var(--dur-2) var(--ease-out);
   }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .card-interactive:hover {
       transform: translateY(-3px);
     }
@@ -339,8 +349,10 @@
   .field-input::placeholder {
     color: #767b79;
   }
-  .field-input:hover {
-    border-color: var(--color-ink);
+  @media (hover: hover) and (pointer: fine) {
+    .field-input:hover {
+      border-color: var(--color-ink);
+    }
   }
   .field-input:focus-visible {
     outline: 2px solid var(--color-brand);
@@ -388,11 +400,13 @@
       background-color var(--dur-1) linear,
       transform var(--dur-1) var(--ease-out);
   }
-  .choice:hover {
-    border-color: var(--color-ink);
+  @media (hover: hover) and (pointer: fine) {
+    .choice:hover {
+      border-color: var(--color-ink);
+    }
   }
   .choice:active {
-    transform: scale(0.99);
+    transform: scale(0.98);
   }
   .choice input {
     width: 1.25rem;
@@ -505,9 +519,13 @@
     transform-origin: left;
     transition: transform var(--dur-2) var(--ease-out);
   }
-  .nav-link:hover::after,
   .nav-link:focus-visible::after {
     transform: scaleX(1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
   }
   .nav-link:active {
     color: var(--color-brand);
@@ -520,6 +538,37 @@
   }
   .nav-menu[open] > .nav-panel {
     animation: panel-in var(--dur-2) var(--ease-out) both;
+  }
+  /* Where the browser exposes the details content box, the panel grows
+     from its button and also animates on close. Elsewhere the keyframe
+     above still runs on open. */
+  @supports selector(::details-content) {
+    .nav-menu::details-content {
+      opacity: 0;
+      transition:
+        opacity var(--dur-2) var(--ease-out),
+        content-visibility var(--dur-2) allow-discrete;
+    }
+    .nav-menu[open]::details-content {
+      opacity: 1;
+    }
+    .nav-menu > .nav-panel {
+      transform: translateY(-4px) scale(0.97);
+      transform-origin: top right;
+      transition: transform var(--dur-2) var(--ease-out);
+    }
+    .nav-menu[open] > .nav-panel {
+      transform: none;
+      animation: none;
+    }
+    @starting-style {
+      .nav-menu[open]::details-content {
+        opacity: 0;
+      }
+      .nav-menu[open] > .nav-panel {
+        transform: translateY(-4px) scale(0.97);
+      }
+    }
   }
 
   /* Mobile sticky CTA bar ----------------------------------------- */
@@ -565,8 +614,10 @@
   .faq-item > summary::-webkit-details-marker {
     display: none;
   }
-  .faq-item > summary:hover {
-    color: var(--color-brand);
+  @media (hover: hover) and (pointer: fine) {
+    .faq-item > summary:hover {
+      color: var(--color-brand);
+    }
   }
   .faq-item > summary:active {
     color: var(--color-brand-deep);
@@ -581,13 +632,41 @@
   .faq-item[open] > .faq-body {
     animation: panel-in var(--dur-3) var(--ease-out) both;
   }
+  /* Height animates in both directions where the browser can interpolate
+     to auto. This is the one deliberate layout animation on the site: a
+     short accordion panel, where a jump on close reads as a glitch. */
+  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    .faq-item {
+      interpolate-size: allow-keywords;
+    }
+    .faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size 240ms var(--ease-out),
+        opacity 240ms var(--ease-out),
+        content-visibility 240ms allow-discrete;
+    }
+    .faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+    .faq-item[open] > .faq-body {
+      animation: none;
+    }
+  }
 
   /* Quote form steps ---------------------------------------------- */
   .is-hidden {
     display: none;
   }
   .quote-step:not(.is-hidden) {
-    animation: step-in var(--dur-3) var(--ease-out) both;
+    animation: step-in 280ms var(--ease-out) both;
+  }
+  /* Going back, the step arrives from the left. */
+  form[data-dir="back"] .quote-step {
+    --step-from: -16px;
   }
   .quote-progress-bar {
     transform-origin: left;
@@ -699,7 +778,7 @@
 @keyframes step-in {
   from {
     opacity: 0;
-    transform: translateX(16px);
+    transform: translateX(var(--step-from, 16px));
   }
 }
 @keyframes hero-fade {
@@ -748,15 +827,21 @@ html.js [data-countup].is-in {
   html {
     scroll-behavior: auto;
   }
+  /* Reduced motion means no movement, not no feedback: keyframes and
+     transform transitions go, short colour and opacity fades stay. */
   *,
   *::before,
   *::after {
     animation: none !important;
+    transition-property: opacity, color, background-color, border-color, text-decoration-color !important;
+    transition-duration: 150ms !important;
+    transition-delay: 0s !important;
+  }
+  .faq-item::details-content,
+  .nav-menu::details-content {
     transition: none !important;
   }
-  html.js [data-reveal],
-  html.js [data-countup] {
-    opacity: 1;
+  html.js [data-reveal] {
     transform: none;
   }
 }

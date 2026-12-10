@@ -43,6 +43,7 @@ export default function Hero() {
             <div className="aspect-[4/3] overflow-hidden rounded-lg border border-line bg-surface md:aspect-[4/5]">
               {/* Silent 8 s loop (square source, safe for 4:5 and 4:3 crops). */}
               <video
+                data-hero-loop
                 className="h-full w-full object-cover motion-reduce:hidden"
                 autoPlay
                 muted

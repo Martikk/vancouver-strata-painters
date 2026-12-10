@@ -16,7 +16,7 @@ export const site = {
   email: "quotes@harbourlinepainting.ca",
   region: "Metro Vancouver",
   description:
-    "WCB-insured painting for strata councils and property managers across Metro Vancouver. Fast suite turnovers, common area refreshes, and full building repaints scheduled around your tenants.",
+    "WorkSafeBC-insured painting for strata councils and property managers across Metro Vancouver. Fast suite turnovers, common area refreshes, and full building repaints scheduled around your tenants.",
 } as const;
 
 export const nav = [
@@ -53,28 +53,28 @@ export const services = [
   {
     icon: "building",
     concern: "Exterior envelope & interiors",
-    title: "Full Building Repaints",
+    title: "Full building repaints",
     description:
       "Strata-wide interior and exterior projects, sequenced floor by floor with a clear timeline for council and residents.",
   },
   {
     icon: "layers",
     concern: "Common areas & parkades",
-    title: "Common Area & Amenity Painting",
+    title: "Common area & amenity painting",
     description:
       "Lobbies, hallways, stairwells, parkades, and amenity rooms — painted after hours or in phases to avoid disrupting residents.",
   },
   {
     icon: "door",
     concern: "Scheduling around residents",
-    title: "Suite Turnover Painting",
+    title: "Suite turnover painting",
     description:
       "Move-out to move-in repaints scheduled around your leasing calendar, so vacant units spend less time off the market.",
   },
   {
     icon: "palette",
     concern: "Bylaw consistency",
-    title: "Color Consulting & Bylaw Matching",
+    title: "Colour consulting & bylaw matching",
     description:
       "We keep every unit and common area consistent with your strata's approved palette and finish specifications.",
   },
@@ -88,7 +88,7 @@ export const reasons = [
   },
   {
     icon: "wind",
-    title: "Low-VOC, odor-conscious paint",
+    title: "Low-VOC, odour-conscious paint",
     description: "Products chosen so occupied floors and adjacent suites aren't disrupted.",
   },
   {
@@ -114,7 +114,7 @@ export type TrustItem = { label: string; detail: string; placeholder?: boolean }
 /** What a council checks before it votes. */
 export const trust: TrustItem[] = [
   {
-    label: "WCB insured & licensed",
+    label: "WorkSafeBC insured & licensed",
     detail: "Full liability coverage with certificates provided directly to your office.",
   },
   {
@@ -206,11 +206,11 @@ export const faqs: Faq[] = [
   },
   {
     q: "Will paint odour be a problem on occupied floors?",
-    a: "We use low-VOC, odor-conscious products chosen so occupied floors and adjacent suites aren't disrupted.",
+    a: "We use low-VOC, odour-conscious products chosen so occupied floors and adjacent suites aren't disrupted.",
   },
   {
     q: "Are you insured, and can council get the paperwork?",
-    a: "We are WCB insured and licensed, with full liability coverage. Certificates are provided directly to your office.",
+    a: "We are WorkSafeBC insured and licensed, with full liability coverage. Certificates are provided directly to your office.",
   },
   {
     q: "How quickly can we get a quote for our next council meeting?",

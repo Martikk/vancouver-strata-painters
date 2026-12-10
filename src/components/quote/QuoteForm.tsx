@@ -51,6 +51,7 @@ function validateStep(step: number, data: FormData): Errors {
 
 export default function QuoteForm() {
   const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState<"forward" | "back">("forward");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const formRef = useRef<HTMLFormElement>(null);
@@ -84,6 +85,7 @@ export default function QuoteForm() {
   function goTo(next: number) {
     moved.current = true;
     setErrors({});
+    setDirection(next < step ? "back" : "forward");
     setStep(next);
   }
 
@@ -178,7 +180,7 @@ export default function QuoteForm() {
   const serverErrors = Object.entries(errors).filter(([key]) => !STEP_FIELDS[step].includes(key));
 
   return (
-    <form ref={formRef} action="/api/quote" method="post" onSubmit={handleSubmit}>
+    <form ref={formRef} action="/api/quote" method="post" onSubmit={handleSubmit} data-dir={direction}>
       <noscript>
         <style>{`.quote-step.is-hidden{display:block!important;margin-top:2rem}[data-nojs="hide"]{display:none!important}[data-nojs="show"]{display:inline-flex!important}`}</style>
       </noscript>
@@ -319,7 +321,7 @@ export default function QuoteForm() {
           <FormField id="role" label="Your role">
             {(control) => (
               <select defaultValue="" {...control}>
-                <option value="">Select…</option>
+                <option value="">Choose your role</option>
                 {quoteOptions.roles.map((role) => (
                   <option key={role}>{role}</option>
                 ))}
