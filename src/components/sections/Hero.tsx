@@ -1,11 +1,12 @@
 import type { CSSProperties } from "react";
-import { FileText } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Stat from "@/components/ui/Stat";
 import { hero, proof } from "@/content/site";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
+const word = (i: number) => ({ "--w": i }) as CSSProperties;
 
 export default function Hero() {
   return (
@@ -16,8 +17,16 @@ export default function Hero() {
             <p className="eyebrow hero-in" style={step(0)}>
               {hero.eyebrow}
             </p>
-            <h1 id="hero-heading" className="hero-rise mt-4 text-display">
-              {hero.title}
+            {/* Words settle one after another. They only move, never fade,
+                so the headline (the LCP element) is painted from the first frame. */}
+            <h1 id="hero-heading" className="mt-4 text-display">
+              {hero.title.split(" ").map((text, index) => (
+                <span key={index}>
+                  <span className="hero-word" style={word(index)}>
+                    {text}
+                  </span>{" "}
+                </span>
+              ))}
             </h1>
             <p className="hero-in mt-6 max-w-[56ch] text-lead text-muted" style={step(1)}>
               {hero.body}
@@ -25,6 +34,7 @@ export default function Hero() {
             <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row" style={step(2)}>
               <Button href="#quote" size="lg" track="request_quote" trackLocation="hero">
                 Request a building quote
+                <ArrowRight className="btn-arrow h-4 w-4" aria-hidden="true" />
               </Button>
               <Button
                 href="/summary"
@@ -39,8 +49,8 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="hero-in md:col-span-5" style={step(3)}>
-            <div className="aspect-[4/3] overflow-hidden rounded-lg border border-line bg-surface md:aspect-[4/5]">
+          <div className="md:col-span-5">
+            <div className="hero-coat aspect-[4/3] overflow-hidden rounded-lg border border-line bg-surface md:aspect-[4/5]">
               {/* Silent 8 s loop (square source, safe for 4:5 and 4:3 crops). */}
               <video
                 data-hero-loop

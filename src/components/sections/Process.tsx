@@ -11,7 +11,7 @@ export default function Process() {
       title="How It Works"
       intro="A simple, repeatable process designed for ongoing building relationships."
     >
-      <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+      <ol className="process-steps grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
         {processSteps.map((step, index) => (
           <li key={step.title} className="relative" {...reveal(index)}>
             <div className="flex items-center gap-3">
@@ -19,7 +19,9 @@ export default function Process() {
                 {index + 1}
               </span>
               {index < processSteps.length - 1 && (
-                <span aria-hidden="true" className="hidden h-px flex-1 bg-white/25 lg:block" />
+                <span aria-hidden="true" className="process-line hidden h-px flex-1 bg-white/25 lg:block">
+                  <span className="process-fill" />
+                </span>
               )}
             </div>
             <h3 className="mt-5 text-h3">{step.title}</h3>
