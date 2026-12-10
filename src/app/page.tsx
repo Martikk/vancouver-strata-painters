@@ -1,27 +1,33 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import WhyUs from "@/components/WhyUs";
-import Process from "@/components/Process";
-import Testimonials from "@/components/Testimonials";
-import ServiceArea from "@/components/ServiceArea";
-import QuoteCta from "@/components/QuoteCta";
-import Footer from "@/components/Footer";
+import Faq from "@/components/sections/Faq";
+import Footer from "@/components/sections/Footer";
+import Header from "@/components/sections/Header";
+import Hero from "@/components/sections/Hero";
+import MobileCtaBar from "@/components/sections/MobileCtaBar";
+import Process from "@/components/sections/Process";
+import Projects from "@/components/sections/Projects";
+import QuoteSection from "@/components/sections/QuoteSection";
+import ServiceArea from "@/components/sections/ServiceArea";
+import Services from "@/components/sections/Services";
+import WhyUs from "@/components/sections/WhyUs";
+import { jsonLd, structuredData } from "@/lib/structured-data";
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData())} />
       <Header />
-      <main className="flex flex-1 flex-col">
+      <main id="main" className="flex flex-1 flex-col">
         <Hero />
         <Services />
         <WhyUs />
         <Process />
-        <Testimonials />
+        <Projects />
+        <Faq />
         <ServiceArea />
-        <QuoteCta />
+        <QuoteSection />
       </main>
       <Footer />
+      <MobileCtaBar />
     </>
   );
 }

@@ -1,0 +1,115 @@
+"use client";
+
+import { useEffect } from "react";
+import { track } from "@/lib/analytics";
+
+/**
+ * One small script for every page-level behaviour, so sections can stay
+ * server-rendered and only carry data attributes:
+ *   [data-reveal]   fade/rise in once when scrolled into view
+ *   [data-countup]  count up to data-to once when in view
+ *   [data-track]    send a cta_click analytics event
+ *   header state    html[data-scrolled] after the first few pixels
+ *   mobile CTA bar  hidden while the quote form is on screen
+ */
+export default function SiteEffects() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cleanups: (() => void)[] = [];
+
+    // Reveals
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observe(el));
+    cleanups.push(() => revealObserver.disconnect());
+
+    // Count-up
+    const countObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          countObserver.unobserve(el);
+          el.classList.add("is-in");
+          const to = Number(el.dataset.to);
+          if (reduced || !Number.isFinite(to)) continue;
+          const duration = 900;
+          const start = performance.now();
+          const tick = (now: number) => {
+            const t = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = String(Math.round(to * eased));
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          el.textContent = "0";
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    document.querySelectorAll("[data-countup]").forEach((el) => countObserver.observe(el));
+    cleanups.push(() => countObserver.disconnect());
+
+    // Header background after scrolling past the sentinel
+    const sentinel = document.getElementById("scroll-sentinel");
+    if (sentinel) {
+      const headerObserver = new IntersectionObserver(([entry]) => {
+        root.toggleAttribute("data-scrolled", !entry.isIntersecting);
+      });
+      headerObserver.observe(sentinel);
+      cleanups.push(() => headerObserver.disconnect());
+    }
+
+    // Hide the mobile CTA bar while the quote form is visible
+    const quote = document.getElementById("quote");
+    if (quote) {
+      const quoteObserver = new IntersectionObserver(
+        ([entry]) => root.toggleAttribute("data-quote-in-view", entry.isIntersecting),
+        { threshold: 0.05 },
+      );
+      quoteObserver.observe(quote);
+      cleanups.push(() => quoteObserver.disconnect());
+    }
+
+    // Analytics on CTA clicks, and close the mobile menu after a tap
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      const tracked = target?.closest<HTMLElement>("[data-track]");
+      if (tracked) {
+        track("cta_click", {
+          label: tracked.dataset.track ?? "",
+          location: tracked.dataset.trackLocation ?? "",
+        });
+      }
+      const menu = target?.closest("a")?.closest<HTMLDetailsElement>("details.nav-menu");
+      if (menu) menu.open = false;
+    };
+    document.addEventListener("click", onClick);
+    cleanups.push(() => document.removeEventListener("click", onClick));
+
+    // Escape closes the mobile menu
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const menu = document.querySelector<HTMLDetailsElement>("details.nav-menu[open]");
+      if (menu) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    cleanups.push(() => document.removeEventListener("keydown", onKey));
+
+    return () => cleanups.forEach((fn) => fn());
+  }, []);
+
+  return null;
+}

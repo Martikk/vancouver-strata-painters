@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Harbourline Painting — strata & rental painting site
 
-## Getting Started
+Next.js (App Router, static export) + Tailwind CSS v4. Hosted on Cloudflare Pages; the only server code is the quote-form function in `functions/api/quote.ts`.
 
-First, run the development server:
+## Commands
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local development (the form endpoint is not available here) |
+| `npm run build` | Static export to `out/` |
+| `npm run preview` | Serve `out/` with the form function on the Cloudflare runtime (run `build` first) |
+| `npm run lint` | ESLint |
+| `npm run images` | Resize photos from `images-src/` into `public/img/` and update the manifest |
+| `npm run og` | Regenerate `public/og.png` |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/content/site.ts` — all copy, contact details, services, FAQ, projects. Items with `placeholder: true` show a visible tag until they are filled in.
+- `src/app/globals.css` — design tokens (`@theme`), component states and motion.
+- `src/components/ui/` — Button, Section, Card, Stat, Testimonial, FormField, Accordion, BeforeAfter, Picture.
+- `src/components/sections/` — page sections composed from the UI components.
+- `src/lib/analytics.ts` — `track()`; events go to `window.dataLayer` and to Plausible or gtag if present.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding photos
 
-## Learn More
+Put `hero.jpg`, `project-1-before.jpg`, `project-1-after.jpg` (and so on) in `images-src/`, run `npm run images`, and commit `public/img` plus `src/content/images.json`. Before/after pairs should be shot from the same position.
 
-To learn more about Next.js, take a look at the following resources:
+## Cloudflare Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Build command: `npm run build` — output directory: `out`
+- Environment variables (Production and Preview):
+  - `NEXT_PUBLIC_SITE_URL` — the live origin, e.g. `https://www.example.ca`
+  - `RESEND_API_KEY`, `QUOTE_TO_EMAIL`, `QUOTE_FROM_EMAIL` — deliver leads by email, and/or
+  - `QUOTE_WEBHOOK_URL` — POST each lead as JSON
+  - `TURNSTILE_SECRET_KEY` — optional invisible Turnstile check
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Without a delivery variable the form endpoint answers 503 and the form shows its error state with the phone and email fallback.
