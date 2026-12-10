@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { CircleAlert, CircleCheck } from "lucide-react";
+import { CircleAlert } from "lucide-react";
 import Button from "@/components/ui/Button";
 import FormField, { ChoiceGroup } from "@/components/ui/FormField";
 import { quoteOptions, site } from "@/content/site";
@@ -52,6 +52,8 @@ function validateStep(step: number, data: FormData): Errors {
 export default function QuoteForm() {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState<"forward" | "back">("forward");
+  const [leaving, setLeaving] = useState(false);
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const formRef = useRef<HTMLFormElement>(null);
@@ -82,11 +84,26 @@ export default function QuoteForm() {
     if (first) document.getElementById(first)?.focus();
   }
 
+  useEffect(() => () => {
+    if (leaveTimer.current) clearTimeout(leaveTimer.current);
+  }, []);
+
   function goTo(next: number) {
+    if (leaving) return;
     moved.current = true;
     setErrors({});
     setDirection(next < step ? "back" : "forward");
-    setStep(next);
+    // The current step fades out briefly before the next one arrives.
+    // With reduced motion the swap is immediate.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setStep(next);
+      return;
+    }
+    setLeaving(true);
+    leaveTimer.current = setTimeout(() => {
+      setStep(next);
+      setLeaving(false);
+    }, 120);
   }
 
   function handleNext() {
@@ -160,9 +177,21 @@ export default function QuoteForm() {
         ref={resultRef}
         tabIndex={-1}
         role="status"
-        className="flex flex-col items-start gap-3 rounded-md border border-success bg-success-tint p-6 outline-none sm:p-8"
+        className="quote-success flex flex-col items-start gap-3 rounded-md border border-success bg-success-tint p-6 outline-none sm:p-8"
       >
-        <CircleCheck className="h-9 w-9 text-success" aria-hidden="true" />
+        {/* The tick draws once: a rare moment that earns a little emphasis. */}
+        <svg className="success-mark h-9 w-9 text-success" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
+          <path
+            className="success-tick"
+            d="M7.5 12.5l3 3 6-6.5"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            pathLength={1}
+          />
+        </svg>
         <h3 className="text-h3">Request received</h3>
         <p className="max-w-[48ch] text-muted">
           We&apos;ll follow up within one business day to schedule a walkthrough for your
@@ -180,7 +209,7 @@ export default function QuoteForm() {
   const serverErrors = Object.entries(errors).filter(([key]) => !STEP_FIELDS[step].includes(key));
 
   return (
-    <form ref={formRef} action="/api/quote" method="post" onSubmit={handleSubmit} data-dir={direction}>
+    <form ref={formRef} action="/api/quote" method="post" onSubmit={handleSubmit} data-dir={direction} data-leaving={leaving || undefined}>
       <noscript>
         <style>{`.quote-step.is-hidden{display:block!important;margin-top:2rem}[data-nojs="hide"]{display:none!important}[data-nojs="show"]{display:inline-flex!important}`}</style>
       </noscript>

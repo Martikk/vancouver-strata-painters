@@ -11,6 +11,7 @@ import { track } from "@/lib/analytics";
  *   [data-track]    send a cta_click analytics event
  *   header state    html[data-scrolled] after the first few pixels
  *   mobile CTA bar  hidden while the quote form is on screen
+ *   nav            aria-current on the link of the section in view
  *   hero loop       paused off screen, stops after two passes
  */
 export default function SiteEffects() {
@@ -79,6 +80,36 @@ export default function SiteEffects() {
       );
       quoteObserver.observe(quote);
       cleanups.push(() => quoteObserver.disconnect());
+    }
+
+    // Mark the section currently being read in the desktop nav.
+    const navLinks = new Map<string, HTMLAnchorElement>();
+    document.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Primary"] a[href^="/#"]').forEach((a) => {
+      navLinks.set(a.getAttribute("href")!.slice(2), a);
+    });
+    const spied = [...navLinks.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (spied.length > 0) {
+      const visible = new Set<string>();
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) visible.add(entry.target.id);
+            else visible.delete(entry.target.id);
+          }
+          // If two sections straddle the reading line, the later one wins.
+          const current = spied.filter((el) => visible.has(el.id)).pop()?.id;
+          navLinks.forEach((a, id) => {
+            if (id === current) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
+          });
+        },
+        // A thin band a little above the middle of the viewport.
+        { rootMargin: "-40% 0px -55% 0px" },
+      );
+      spied.forEach((el) => spyObserver.observe(el));
+      cleanups.push(() => spyObserver.disconnect());
     }
 
     // Hero loop: play only while on screen, and after two passes rest on

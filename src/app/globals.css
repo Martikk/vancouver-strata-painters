@@ -519,8 +519,12 @@
     transform-origin: left;
     transition: transform var(--dur-2) var(--ease-out);
   }
-  .nav-link:focus-visible::after {
+  .nav-link:focus-visible::after,
+  .nav-link[aria-current]::after {
     transform: scaleX(1);
+  }
+  .nav-link[aria-current] {
+    color: var(--color-brand);
   }
   @media (hover: hover) and (pointer: fine) {
     .nav-link:hover::after {
@@ -664,6 +668,20 @@
   .quote-step:not(.is-hidden) {
     animation: step-in 280ms var(--ease-out) both;
   }
+  form[data-leaving] .quote-step:not(.is-hidden) {
+    animation: step-out 120ms var(--ease-out) both;
+  }
+  .field-error {
+    animation: fade-in 150ms var(--ease-out) both;
+  }
+  .quote-success {
+    animation: panel-in var(--dur-3) var(--ease-out) both;
+  }
+  .success-tick {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: tick-draw 360ms var(--ease-out) 180ms forwards;
+  }
   /* Going back, the step arrives from the left. */
   form[data-dir="back"] .quote-step {
     --step-from: -16px;
@@ -700,6 +718,11 @@
     inset: 0;
     pointer-events: none;
     transform: translateX(var(--pos));
+  }
+  .ba[data-hint] .ba-clip,
+  .ba[data-hint] .ba-clip-inner,
+  .ba[data-hint] .ba-handle {
+    transition: transform 500ms var(--ease-in-out) !important;
   }
   .ba:not([data-dragging]) .ba-clip,
   .ba:not([data-dragging]) .ba-clip-inner,
@@ -781,6 +804,21 @@
     transform: translateX(var(--step-from, 16px));
   }
 }
+@keyframes step-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tick-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 @keyframes hero-fade {
   from {
     opacity: 0;
@@ -843,6 +881,9 @@ html.js [data-countup].is-in {
   }
   html.js [data-reveal] {
     transform: none;
+  }
+  .success-tick {
+    stroke-dashoffset: 0;
   }
 }
 

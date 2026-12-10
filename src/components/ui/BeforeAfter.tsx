@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronsLeftRight } from "lucide-react";
 
 /**
@@ -20,11 +20,50 @@ export default function BeforeAfter({
 }) {
   const [pos, setPos] = useState(50);
   const [dragging, setDragging] = useState(false);
+  const [hinting, setHinting] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const touched = useRef(false);
+
+  // The first time the slider is properly on screen, the handle moves a
+  // little and comes back, which shows it can be dragged. It runs once,
+  // never after the visitor has used the slider, and not with reduced motion.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        timers.push(
+          setTimeout(() => {
+            if (touched.current) return;
+            setHinting(true);
+            setPos(58);
+            timers.push(
+              setTimeout(() => {
+                if (!touched.current) setPos(50);
+                timers.push(setTimeout(() => setHinting(false), 520));
+              }, 520),
+            );
+          }, 500),
+        );
+      },
+      { threshold: 0.7 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      timers.forEach(clearTimeout);
+    };
+  }, []);
 
   return (
     <div
+      ref={rootRef}
       className="ba"
       data-dragging={dragging || undefined}
+      data-hint={hinting || undefined}
       style={{ "--pos": `${pos}%` } as CSSProperties}
     >
       <div className="ba-layer">{after}</div>
@@ -42,8 +81,15 @@ export default function BeforeAfter({
         value={pos}
         aria-label={`Before and after comparison: ${label}`}
         aria-valuetext={`${pos}% before, ${100 - pos}% after`}
-        onChange={(event) => setPos(Number(event.target.value))}
-        onPointerDown={() => setDragging(true)}
+        onChange={(event) => {
+          touched.current = true;
+          setPos(Number(event.target.value));
+        }}
+        onPointerDown={() => {
+          touched.current = true;
+          setHinting(false);
+          setDragging(true);
+        }}
         onPointerUp={() => setDragging(false)}
         onPointerCancel={() => setDragging(false)}
       />
