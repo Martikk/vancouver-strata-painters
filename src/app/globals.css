@@ -831,6 +831,94 @@
   }
 }
 
+/* Signature move, "a coat of paint": media is revealed left to right
+   like one pass of a roller. clip-path is used because the content must
+   stay put while the edge travels. */
+@keyframes coat {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.hero-coat {
+  animation: coat 620ms var(--ease-in-out) 160ms both;
+}
+/* The clip sits on the child: an element clipped to nothing never
+   counts as intersecting, so the observed wrapper must stay unclipped. */
+html.js [data-reveal="coat"] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+html.js [data-reveal="coat"] > * {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 700ms var(--ease-in-out);
+  transition-delay: calc(120ms + var(--i, 0) * var(--stagger));
+}
+html.js [data-reveal="coat"].is-in > * {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Headline words: 22ms apart, 420ms each. With eleven words the whole
+   hero entrance still finishes inside 800ms. */
+.hero-word {
+  display: inline-block;
+  animation: hero-rise 420ms var(--ease-out) both;
+  animation-delay: calc(var(--w, 0) * 22ms);
+}
+
+/* Process: the line between steps fills as the row scrolls through the
+   viewport. Pure CSS; where scroll timelines are missing the line stays
+   as it was. */
+.process-line {
+  position: relative;
+  overflow: hidden;
+}
+.process-fill {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@supports (animation-timeline: view()) {
+  .process-steps {
+    view-timeline-name: --process;
+  }
+  .process-fill {
+    animation: line-fill linear both;
+    animation-timeline: --process;
+    animation-range: cover calc(22% + var(--i, 0) * 6%) cover calc(30% + var(--i, 0) * 6%);
+  }
+}
+@keyframes line-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Page to page (home and council summary): a short cross-fade. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Arrow in a button leans forward on hover (mouse only). */
+.btn-arrow {
+  transition: transform var(--dur-2) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+}
+
 /* Hero entrance: 4 staggered items, 70ms apart, 480ms each = 690ms. */
 .hero-in {
   animation: hero-fade var(--dur-4) var(--ease-out) both;
@@ -884,6 +972,12 @@ html.js [data-countup].is-in {
   }
   .success-tick {
     stroke-dashoffset: 0;
+  }
+  html.js [data-reveal="coat"] > * {
+    clip-path: none;
+  }
+  @view-transition {
+    navigation: none;
   }
 }
 

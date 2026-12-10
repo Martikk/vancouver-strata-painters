@@ -24,31 +24,37 @@ export default function Projects() {
             className="overflow-hidden p-3 md:col-span-6"
             {...reveal(index)}
           >
-            <BeforeAfter
-              label={project.buildingType}
-              before={
-                <Picture
-                  name={project.before}
-                  alt={`Before: ${project.buildingType}`}
-                  sizes={SIZES}
-                  placeholderLabel={`Before photo (images-src/${project.before}.jpg)`}
-                />
-              }
-              after={
-                <Picture
-                  name={project.after}
-                  alt={`After: ${project.buildingType}`}
-                  sizes={SIZES}
-                  placeholderLabel={`After photo (images-src/${project.after}.jpg)`}
-                />
-              }
-            />
+            <div data-reveal="coat">
+              <BeforeAfter
+                label={project.buildingType}
+                before={
+                  <Picture
+                    name={project.before}
+                    alt={`Before: ${project.buildingType}`}
+                    sizes={SIZES}
+                    placeholderLabel={`Before photo (images-src/${project.before}.jpg)`}
+                  />
+                }
+                after={
+                  <Picture
+                    name={project.after}
+                    alt={`After: ${project.buildingType}`}
+                    sizes={SIZES}
+                    placeholderLabel={`After photo (images-src/${project.after}.jpg)`}
+                  />
+                }
+              />
+            </div>
             <div className="p-3 pt-5 md:p-5">
-              {project.placeholder && <PlaceholderTag>Placeholder case study</PlaceholderTag>}
+              {project.placeholder && (
+                <PlaceholderTag>Placeholder case study</PlaceholderTag>
+              )}
               <dl className="mt-3 grid grid-cols-2 gap-3 text-small">
                 <div className="col-span-2">
                   <dt className="eyebrow">Building</dt>
-                  <dd className="mt-0.5 text-body font-semibold">{project.buildingType}</dd>
+                  <dd className="mt-0.5 text-body font-semibold">
+                    {project.buildingType}
+                  </dd>
                 </div>
                 <div>
                   <dt className="eyebrow">Location</dt>
