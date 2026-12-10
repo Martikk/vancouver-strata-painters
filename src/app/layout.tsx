@@ -1,22 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 import SiteEffects from "@/components/SiteEffects";
 import { site } from "@/content/site";
 import "./globals.css";
 
 // One display face and one text face, both variable fonts (one file each).
-const display = Source_Serif_4({
+// The files are in src/fonts (SIL Open Font License) so the build does not
+// need to reach Google Fonts, which fails on Cloudflare's build machines.
+const display = localFont({
+  src: "../fonts/source-serif-4-latin-wght-normal.woff2",
   variable: "--font-source-serif",
-  subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: "200 900",
   display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
-const text = Hanken_Grotesk({
+const text = localFont({
+  src: "../fonts/hanken-grotesk-latin-wght-normal.woff2",
   variable: "--font-hanken",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "100 900",
   display: "swap",
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {
