@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { FileText } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
-import Picture from "@/components/ui/Picture";
 import Stat from "@/components/ui/Stat";
 import { hero, proof } from "@/content/site";
 
@@ -42,12 +41,31 @@ export default function Hero() {
 
           <div className="hero-in md:col-span-5" style={step(3)}>
             <div className="aspect-[4/3] overflow-hidden rounded-lg border border-line bg-surface md:aspect-[4/5]">
-              <Picture
-                name="hero"
-                alt="Freshly repainted strata building exterior"
-                sizes="(min-width: 1200px) 480px, (min-width: 768px) 40vw, 100vw"
-                priority
-                placeholderLabel="Hero: a finished strata building exterior or crew at work (images-src/hero.jpg)"
+              {/* Silent 8 s loop (square source, safe for 4:5 and 4:3 crops). */}
+              <video
+                className="h-full w-full object-cover motion-reduce:hidden"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/video/hero-loop-poster.jpg"
+                width={1080}
+                height={1080}
+                aria-label="Animation: a strata building repainted suite by suite while residents stay home"
+              >
+                <source src="/video/hero-loop.webm" type="video/webm" />
+                <source src="/video/hero-loop.mp4" type="video/mp4" />
+              </video>
+              {/* Reduced motion: the finished building as a still. A plain
+                  img because next/image has no optimizer in a static export. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/video/hero-loop-poster.jpg"
+                width={1080}
+                height={1080}
+                alt="Illustration of a freshly repainted strata building"
+                className="hidden h-full w-full object-cover motion-reduce:block"
               />
             </div>
           </div>
