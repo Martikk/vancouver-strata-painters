@@ -11,6 +11,7 @@ import { track } from "@/lib/analytics";
  *   [data-track]    send a cta_click analytics event
  *   header state    html[data-scrolled] after the first few pixels
  *   mobile CTA bar  hidden while the quote form is on screen
+ *   hero loop       paused off screen, stops after two passes
  */
 export default function SiteEffects() {
   useEffect(() => {
@@ -78,6 +79,46 @@ export default function SiteEffects() {
       );
       quoteObserver.observe(quote);
       cleanups.push(() => quoteObserver.disconnect());
+    }
+
+    // Hero loop: play only while on screen, and after two passes rest on
+    // the poster so nothing keeps moving beside the text. Without this
+    // script the video simply loops.
+    const loop = document.querySelector<HTMLVideoElement>("video[data-hero-loop]");
+    if (loop) {
+      if (reduced) {
+        // Hidden by CSS; make sure it is not decoding in the background.
+        loop.removeAttribute("autoplay");
+        loop.pause();
+      } else {
+        let plays = 0;
+        let finished = false;
+        loop.loop = false;
+        const onEnded = () => {
+          plays += 1;
+          if (plays < 2) {
+            void loop.play().catch(() => {});
+            return;
+          }
+          finished = true;
+          loop.removeAttribute("autoplay");
+          loop.load(); // back to the poster frame
+        };
+        loop.addEventListener("ended", onEnded);
+        const loopObserver = new IntersectionObserver(
+          ([entry]) => {
+            if (finished) return;
+            if (entry.isIntersecting) void loop.play().catch(() => {});
+            else loop.pause();
+          },
+          { threshold: 0.25 },
+        );
+        loopObserver.observe(loop);
+        cleanups.push(() => {
+          loop.removeEventListener("ended", onEnded);
+          loopObserver.disconnect();
+        });
+      }
     }
 
     // Analytics on CTA clicks, and close the mobile menu after a tap

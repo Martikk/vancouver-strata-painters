@@ -120,7 +120,7 @@ export default function SummaryPage() {
                 <p className="mt-2 text-small text-muted">{cities.join(", ")}.</p>
                 <h2 className="mt-5 text-h3">Working in occupied buildings</h2>
                 <p className="mt-2 text-small text-muted">
-                  Evening, weekend, and phased scheduling. Low-VOC, odor-conscious paint. A
+                  Evening, weekend, and phased scheduling. Low-VOC, odour-conscious paint. A
                   dedicated account manager for your whole portfolio.
                 </p>
               </section>

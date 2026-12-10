@@ -15,7 +15,7 @@ export default function Footer() {
               <span className="font-display text-h3 font-semibold">{site.name}</span>
             </div>
             <p className="mt-4 max-w-[36ch] text-small text-white/85">
-              Strata &amp; rental painting services across Metro Vancouver. WCB insured and
+              Strata &amp; rental painting services across Metro Vancouver. WorkSafeBC insured and
               licensed.
             </p>
           </div>
