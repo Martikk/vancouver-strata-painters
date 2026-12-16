@@ -1172,25 +1172,63 @@ html.js [data-reveal="coat"].is-in > * {
   }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 63.99rem) {
+  /* Phone and tablet: building on top, the step under it. Everything has
+     to fit between the sticky header and the action bar, so the building
+     is sized from the viewport height. */
   html.js .stage {
     height: 380svh;
   }
   html.js .stage-pin {
     align-items: flex-start;
+    padding-block: 5.25rem 5.5rem;
+  }
+  html.js .stage-grid {
+    gap: 1rem;
   }
   html.js .stage-visual {
     order: -1;
-    max-width: min(20rem, 36svh);
+    max-width: min(20rem, 30svh);
+  }
+  html.js .stage-copy .eyebrow,
+  html.js .stage-floor-no {
+    display: none;
   }
   html.js .stage-copy .text-h2 {
     font-size: var(--text-h3);
   }
   html.js .stage-counter {
+    margin-top: 0.5rem;
+    font-size: var(--text-body);
+  }
+  html.js .stage-steps {
+    margin-top: 0.25rem;
+    min-height: 7.5rem;
+  }
+  html.js .stage-steps p {
+    margin-top: 0.25rem;
+  }
+  html.js .stage-bars {
     margin-top: 0.75rem;
   }
   html.js .stage-readout {
-    margin-top: 0.75rem;
+    margin-top: 0.625rem;
     padding-top: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 63.99rem) and (max-height: 37.5rem) {
+  html.js .stage-visual {
+    max-width: 24svh;
+  }
+  html.js .stage-readout {
+    display: none;
+  }
+}
+
+/* Narrowest phones (320 px): the menu button keeps its icon and its
+   accessible name but drops the visible word, so the header fits. */
+@media (max-width: 22.49rem) {
+  .nav-menu > summary .btn-label {
+    display: none;
   }
 }
 
