@@ -1,22 +1,22 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import Container from "@/components/ui/Container";
 import { processSteps } from "@/content/site";
 
 const FLOORS = 4;
 const SUITES_PER_FLOOR = 6;
-const SUITES = FLOORS * SUITES_PER_FLOOR;
-/** Windows with the lights on: people are home while the work goes on. */
-const LIT = new Set([1, 4, 8, 10, 14, 15, 17, 18, 20, 22]);
+/** The job in the picture: three suites and the lobby, not the building. */
+const TARGET_SUITES = [4, 7, 15];
+const TARGETS = TARGET_SUITES.length + 1;
 
 /* The scroll moment, as windows of progress through the pinned stage.
-   Each of the five steps owns one window; the building follows them.
-     0.00–0.14  1 Request a quote       building as found
-     0.14–0.30  2 Site walkthrough      each floor is looked at in turn
-     0.30–0.42  3 Council-ready quote   the scope is marked on every floor
-     0.42–0.84  4 Scheduled painting    one roller pass per floor, top down
-     0.84–1.00  5 Final walkthrough     trim painted, lights on            */
+   Each of the five steps owns one window; the picture follows them.
+     0.00–0.14  1 Request a quote       three suites and the lobby need paint
+     0.14–0.30  2 Site walkthrough      a frame visits each of the four in turn
+     0.30–0.42  3 Council-ready quote   each one is numbered: that is the scope
+     0.42–0.84  4 Scheduled painting    one roller pass per suite, then the lobby
+     0.84–1.00  5 Final walkthrough     lights on in the finished suites        */
 const STEP_STARTS = [0, 0.14, 0.3, 0.42, 0.84];
 const WALK = [0.14, 0.3] as const;
 const SCOPE = [0.3, 0.42] as const;
@@ -29,26 +29,48 @@ const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
 const smoothstep = (t: number) => t * t * (3 - 2 * t);
 const pad = (n: number) => String(n).padStart(2, "0");
 
-function Floor({ index, fresh }: { index: number; fresh?: boolean }) {
+/** Everything the scroll moves on one target: the fresh coat, the roller
+    edge, the walkthrough frame and the scope number. */
+function Target({ order, children }: { order: number; children: ReactNode }) {
   return (
-    <div className={`stage-floor ${fresh ? "is-fresh" : ""}`}>
-      {Array.from({ length: SUITES_PER_FLOOR }, (_, i) => (
-        <span key={i} className="stage-suite">
-          <span
-            className={`stage-window ${fresh && LIT.has(index * SUITES_PER_FLOOR + i) ? "is-lit" : ""}`}
-          />
-          <span className="stage-rail" />
+    <>
+      <span className="stage-wipe" data-wipe>
+        <span className="stage-wipe-inner" data-wipe-inner>
+          {children}
         </span>
-      ))}
-    </div>
+      </span>
+      <span className="stage-edge" data-edge />
+      <span className="stage-ring" data-ring />
+      <span className="stage-mark" data-mark>
+        {order}
+      </span>
+    </>
+  );
+}
+
+function Suite({ index }: { index: number }) {
+  const order = TARGET_SUITES.indexOf(index) + 1;
+  return (
+    <span className={`stage-suite ${order ? "is-target" : ""}`}>
+      <span className="stage-window" />
+      <span className="stage-rail" />
+      {order > 0 && (
+        <Target order={order}>
+          <span className="stage-window">
+            <span className="stage-lit" data-lit />
+          </span>
+          <span className="stage-rail" />
+        </Target>
+      )}
+    </span>
   );
 }
 
 /**
  * "How it works" as a pinned stage: scrolling walks through the five
- * steps while the building is repainted floor by floor. Without
- * JavaScript, or with reduced motion, it is a plain numbered list beside
- * the finished building (see .stage in globals.css).
+ * steps while three suites and the lobby of a building are painted, one
+ * at a time. Without JavaScript, or with reduced motion, it is a plain
+ * numbered list beside the finished picture (see .stage in globals.css).
  */
 export default function Process() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -67,15 +89,14 @@ export default function Process() {
     const edges = q("[data-edge]");
     const rings = q("[data-ring]");
     const marks = q("[data-mark]");
-    const trim = q("[data-trim]");
+    const lit = q("[data-lit]");
     const count = section.querySelector<HTMLElement>("[data-count]");
-    const floorNo = section.querySelector<HTMLElement>("[data-floor]");
+    const common = section.querySelector<HTMLElement>("[data-common]");
     const stepNo = section.querySelector<HTMLElement>("[data-step-no]");
 
     let last = -1;
     let active = -1;
     let painted = -1;
-    let floorShown = -1;
 
     const render = () => {
       // Read first, then write.
@@ -107,22 +128,22 @@ export default function Process() {
         if (stepNo) stepNo.textContent = pad(current + 1);
       }
 
-      // Walkthrough: a frame visits each floor, top to bottom.
-      const walk = range(p, WALK[0], WALK[1]) * FLOORS;
+      // Walkthrough: a frame visits each suite, then the lobby.
+      const walk = range(p, WALK[0], WALK[1]) * TARGETS;
       rings.forEach((el, i) => {
-        const t = clamp(walk - i);
-        el.style.opacity = String(Math.sin(t * Math.PI));
+        el.style.opacity = String(Math.sin(clamp(walk - i) * Math.PI));
       });
 
-      // Quote: the scope marks appear on every floor, then clear as it is painted.
-      const scope = range(p, SCOPE[0], SCOPE[1]) * FLOORS;
-      const paint = range(p, PAINT[0], PAINT[1]) * FLOORS;
+      // Quote: each one gets its number, which clears as it is painted.
+      const scope = range(p, SCOPE[0], SCOPE[1]) * TARGETS;
+      const paint = range(p, PAINT[0], PAINT[1]) * TARGETS;
       marks.forEach((el, i) => {
         const tIn = easeOutCubic(clamp(scope - i * 0.75));
         el.style.opacity = String(tIn * (1 - clamp((paint - i) * 4)));
       });
 
-      // Painting: one pass of the roller per floor.
+      // Painting: one pass of the roller per suite, then the lobby.
+      let done = 0;
       wipes.forEach((el, i) => {
         const k = smoothstep(clamp(paint - i));
         const hidden = (1 - k) * 100;
@@ -131,21 +152,17 @@ export default function Process() {
         wipeInners[i].style.transform = `translate3d(${hidden}%, 0, 0)`;
         edges[i].style.transform = `translate3d(${-hidden}%, 0, 0)`;
         edges[i].style.opacity = k > 0.001 && k < 0.999 ? "1" : "0";
+        if (k >= 0.999) done++;
       });
-      const done = Math.round((paint / FLOORS) * SUITES);
-      if (done !== painted && count) {
+      if (done !== painted) {
         painted = done;
-        count.textContent = pad(done);
-      }
-      const floor = Math.min(FLOORS, Math.floor(paint) + 1);
-      if (floor !== floorShown && floorNo) {
-        floorShown = floor;
-        floorNo.textContent = String(FLOORS - floor + 1);
+        if (count) count.textContent = String(Math.min(done, TARGET_SUITES.length));
+        if (common) common.textContent = done === TARGETS ? "1" : "0";
       }
 
-      // Sign-off: roof and entrance get their coat.
+      // Sign-off: lights on in the finished suites.
       const finish = easeOutCubic(range(p, FINISH[0], FINISH[1]));
-      trim.forEach((el) => (el.style.opacity = String(finish)));
+      lit.forEach((el) => (el.style.opacity = String(finish)));
     };
 
     // One loop, and only while the stage is on screen.
@@ -210,37 +227,28 @@ export default function Process() {
 
           <div className="stage-visual" aria-hidden="true">
             <div className="stage-building">
-              <div className="stage-roof">
-                <span data-trim />
-              </div>
+              <div className="stage-roof" />
               <div className="stage-facade">
-                <span className="stage-base" data-trim />
-                {Array.from({ length: FLOORS }, (_, i) => (
-                  <div key={i} className="stage-row">
-                    <Floor index={i} />
-                    <div className="stage-wipe" data-wipe>
-                      <div className="stage-wipe-inner" data-wipe-inner>
-                        <Floor index={i} fresh />
-                      </div>
-                    </div>
-                    <span className="stage-edge" data-edge />
-                    <span className="stage-ring" data-ring />
-                    <span className="stage-mark" data-mark>
-                      Floor {FLOORS - i}
-                    </span>
+                {Array.from({ length: FLOORS }, (_, floor) => (
+                  <div key={floor} className="stage-floor">
+                    {Array.from({ length: SUITES_PER_FLOOR }, (_, i) => (
+                      <Suite key={i} index={floor * SUITES_PER_FLOOR + i} />
+                    ))}
                   </div>
                 ))}
-                <div className="stage-door">
-                  <span data-trim />
+                <div className="stage-lobby is-target">
+                  <Target order={TARGETS}>
+                    <span className="stage-lobby-fresh" />
+                  </Target>
                 </div>
               </div>
             </div>
             <p className="stage-readout">
               <span>
-                Suites painted <b data-count>{pad(SUITES)}</b> / {SUITES}
+                Suites painted <b data-count>{TARGET_SUITES.length}</b> / {TARGET_SUITES.length}
               </span>
               <span className="stage-floor-no">
-                Floor <b data-floor>1</b> of {FLOORS}
+                Lobby <b data-common>1</b> / 1
               </span>
             </p>
           </div>

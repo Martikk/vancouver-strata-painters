@@ -26,7 +26,7 @@ const text = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Strata & Rental Painting in Metro Vancouver | ${site.name}`,
+    default: `Suite & Common-Area Painting in Metro Vancouver | ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_CA",
     url: "/",
-    title: `Strata & Rental Painting in Metro Vancouver | ${site.name}`,
+    title: `Suite & Common-Area Painting in Metro Vancouver | ${site.name}`,
     description: site.description,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}: strata and rental painting in Metro Vancouver` }],
   },

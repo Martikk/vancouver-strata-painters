@@ -13,7 +13,7 @@ export default function Projects() {
     <Section
       id="projects"
       eyebrow="Projects"
-      title="Recent building projects"
+      title="Recent suites and common areas"
       intro="Drag the handle, or focus it and use the arrow keys, to compare before and after."
     >
       <ul className="grid-12">
@@ -51,7 +51,7 @@ export default function Projects() {
               )}
               <dl className="mt-3 grid grid-cols-2 gap-3 text-small">
                 <div className="col-span-2">
-                  <dt className="eyebrow">Building</dt>
+                  <dt className="eyebrow">Job</dt>
                   <dd className="mt-0.5 text-body font-semibold">
                     {project.buildingType}
                   </dd>

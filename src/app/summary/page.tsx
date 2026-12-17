@@ -120,8 +120,8 @@ export default function SummaryPage() {
                 <p className="mt-2 text-small text-muted">{cities.join(", ")}.</p>
                 <h2 className="mt-5 text-h3">Working in occupied buildings</h2>
                 <p className="mt-2 text-small text-muted">
-                  Evening, weekend, and phased scheduling. Low-VOC, odour-conscious paint. A
-                  dedicated account manager for your whole portfolio.
+                  Evening, weekend, and phased scheduling. Low-VOC, odour-conscious paint. The same
+                  crew on every job.
                 </p>
               </section>
             </div>
@@ -138,7 +138,7 @@ export default function SummaryPage() {
             </section>
 
             <p className="mt-6 text-small">
-              <strong>Next step:</strong> request a building quote at{" "}
+              <strong>Next step:</strong> request a quote at{" "}
               <span className="font-semibold">{site.url.replace("https://", "")}</span> or call{" "}
               {site.phoneDisplay}. We follow up within one business day.
             </p>

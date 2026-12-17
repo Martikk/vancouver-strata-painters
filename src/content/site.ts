@@ -8,7 +8,7 @@
 
 export const site = {
   name: "Harbourline Painting",
-  division: "Strata & Rental Division",
+  division: "Suite & common-area painting",
   // PLACEHOLDER: confirm the production domain (derived from the email address).
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.harbourlinepainting.ca",
   phoneDisplay: "(604) 555-0142",
@@ -16,7 +16,7 @@ export const site = {
   email: "quotes@harbourlinepainting.ca",
   region: "Metro Vancouver",
   description:
-    "WorkSafeBC-insured painting for strata councils and property managers across Metro Vancouver. Fast suite turnovers, common area refreshes, and full building repaints scheduled around your tenants.",
+    "Suite repaints, turnovers between tenants, and common-area painting for strata councils and property managers across Metro Vancouver, scheduled around your residents. WorkSafeBC insured.",
 } as const;
 
 export const nav = [
@@ -29,9 +29,9 @@ export const nav = [
 ] as const;
 
 export const hero = {
-  eyebrow: "Strata & rental painting in Metro Vancouver",
-  title: "Strata painting scheduled around the people who live in your building",
-  body: "We repaint vacant suites, common areas, and full strata buildings across Metro Vancouver — fast enough to keep units rentable, and careful enough to keep residents happy.",
+  eyebrow: "Suite & common-area painting in Metro Vancouver",
+  title: "Painting for the suites and common areas in your building",
+  body: "We repaint single suites, turn units over between tenants, and paint the parts of a building that need it — a hallway, a lobby, a stairwell — for strata councils and property managers across Metro Vancouver.",
 };
 
 export type Stat = {
@@ -51,32 +51,32 @@ export const proof: Stat[] = [
 
 export const services = [
   {
-    icon: "building",
-    concern: "Exterior envelope & interiors",
-    title: "Full building repaints",
-    description:
-      "Strata-wide interior and exterior projects, sequenced floor by floor with a clear timeline for council and residents.",
-  },
-  {
-    icon: "layers",
-    concern: "Common areas & parkades",
-    title: "Common area & amenity painting",
-    description:
-      "Lobbies, hallways, stairwells, parkades, and amenity rooms — painted after hours or in phases to avoid disrupting residents.",
-  },
-  {
     icon: "door",
-    concern: "Scheduling around residents",
+    concern: "Between tenants",
     title: "Suite turnover painting",
     description:
       "Move-out to move-in repaints scheduled around your leasing calendar, so vacant units spend less time off the market.",
+  },
+  {
+    icon: "building",
+    concern: "One suite at a time",
+    title: "Single-suite repaints",
+    description:
+      "One apartment painted start to finish, vacant or lived-in, booked as its own job rather than as part of a building-wide project.",
+  },
+  {
+    icon: "layers",
+    concern: "Parts of the building",
+    title: "Common-area painting",
+    description:
+      "A hallway, a lobby, a stairwell, or an amenity room — one area at a time, painted after hours or in phases to avoid disrupting residents.",
   },
   {
     icon: "palette",
     concern: "Bylaw consistency",
     title: "Colour consulting & bylaw matching",
     description:
-      "We keep every unit and common area consistent with your strata's approved palette and finish specifications.",
+      "We keep every unit and common area we paint consistent with your strata's approved palette and finish specifications.",
   },
 ] as const;
 
@@ -95,12 +95,12 @@ export const reasons = [
     icon: "user",
     title: "One point of contact",
     description:
-      "A dedicated account manager for your whole portfolio — not a new crew every time.",
+      "You deal directly with the painters doing the work — the same crew on every job, not a new one every time.",
   },
   {
     icon: "percent",
-    title: "Per-unit volume pricing",
-    description: "Transparent rates for multi-unit and multi-building service contracts.",
+    title: "Per-suite pricing",
+    description: "Transparent per-suite rates for buildings with regular turnovers.",
   },
   {
     icon: "timer",
@@ -129,7 +129,7 @@ export const trust: TrustItem[] = [
   },
   {
     label: "Workmanship warranty",
-    detail: "Add the warranty length and what it covers for interior and exterior work.",
+    detail: "Add the warranty length and what it covers.",
     placeholder: true,
   },
   {
@@ -142,7 +142,7 @@ export const trust: TrustItem[] = [
 export const processSteps = [
   {
     title: "Request a quote",
-    description: "Tell us your building, unit count, and typical turnover volume.",
+    description: "Tell us the building, the suite or area, and how often units turn over.",
   },
   {
     title: "Site walkthrough",
@@ -178,18 +178,18 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "project-1",
-    buildingType: "Building type (e.g. 4-storey wood-frame strata, 48 units)",
+    buildingType: "Job (e.g. two-bedroom suite in a concrete high-rise)",
     location: "Municipality",
-    scope: "Scope (e.g. full exterior repaint, phased over three weeks)",
+    scope: "Scope (e.g. full suite repaint between tenants)",
     placeholder: true,
     before: "project-1-before",
     after: "project-1-after",
   },
   {
     slug: "project-2",
-    buildingType: "Building type (e.g. concrete high-rise, common areas)",
+    buildingType: "Job (e.g. third-floor hallway in a wood-frame strata)",
     location: "Municipality",
-    scope: "Scope (e.g. lobby, hallways and parkade, painted after hours)",
+    scope: "Scope (e.g. hallway and stairwell, painted after hours)",
     placeholder: true,
     before: "project-2-before",
     after: "project-2-after",
@@ -201,8 +201,12 @@ export type Faq = { q: string; a: string; placeholder?: boolean };
 /** Answers reuse statements already made on the site. */
 export const faqs: Faq[] = [
   {
+    q: "Do you repaint whole buildings?",
+    a: "No. We take on single suites and individual parts of a building — a hallway, a lobby, a stairwell, an amenity room. We don't do full-building repaints.",
+  },
+  {
     q: "Can you work around residents in an occupied building?",
-    a: "Yes. We offer evening, weekend, and phased scheduling. Lobbies, hallways, stairwells, parkades, and amenity rooms are painted after hours or in phases to avoid disrupting residents.",
+    a: "Yes. We offer evening, weekend, and phased scheduling. Hallways, lobbies, stairwells, and amenity rooms are painted after hours or in phases to avoid disrupting residents.",
   },
   {
     q: "Will paint odour be a problem on occupied floors?",
@@ -217,8 +221,8 @@ export const faqs: Faq[] = [
     a: "We follow up on quote requests within one business day, and can typically schedule a walkthrough within the week.",
   },
   {
-    q: "How is multi-unit or multi-building work priced?",
-    a: "We use transparent per-unit volume rates for multi-unit and multi-building service contracts.",
+    q: "How is work priced for buildings with regular turnovers?",
+    a: "We use transparent per-suite rates for buildings with regular turnovers.",
   },
   {
     q: "Will the colours match our strata's approved palette?",
@@ -226,7 +230,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Who will council or our property manager deal with?",
-    a: "A dedicated account manager for your whole portfolio — not a new crew every time.",
+    a: "The painters doing the work. It's the same crew on every job, not a new one every time.",
   },
   {
     q: "What warranty do you provide?",
@@ -259,10 +263,10 @@ export const quoteOptions = {
     "Mixed-use or commercial",
   ],
   scopes: [
-    "Exterior repaint",
-    "Common areas (lobby, hallways, stairwells)",
-    "Parkade",
-    "Suite turnovers",
+    "Suite turnover (between tenants)",
+    "Single-suite repaint",
+    "Common area (lobby, hallway, stairwell)",
+    "Amenity room",
     "Not sure yet",
   ],
   timings: [

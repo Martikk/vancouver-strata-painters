@@ -12,10 +12,10 @@ export default function QuoteSection() {
           <div className="md:col-span-5" {...reveal(0)}>
             <p className="eyebrow section-eyebrow mb-3">Request a quote</p>
             <h2 id="quote-heading" className="text-h2">
-              Get a Quote for Your Building
+              Get a Quote for Your Suite or Common Area
             </h2>
             <p className="mt-4 max-w-[46ch] text-lead text-white/85">
-              Tell us a bit about your building and we&apos;ll follow up with a scoped quote —
+              Tell us a bit about the job and we&apos;ll follow up with a scoped quote —
               usually within one business day.
             </p>
             <p className="mt-8 text-small text-white/85">Prefer to talk it through?</p>
