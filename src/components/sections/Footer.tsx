@@ -1,5 +1,6 @@
 import { Mail, PaintRoller, Phone } from "lucide-react";
 import Container from "@/components/ui/Container";
+import Wordmark from "@/components/ui/Wordmark";
 import { cities, nav, site } from "@/content/site";
 
 export default function Footer() {
@@ -82,6 +83,7 @@ export default function Footer() {
           © {new Date().getFullYear()} {site.name}. Serving Metro Vancouver strata councils and
           property managers.
         </p>
+        <Wordmark>{site.name}</Wordmark>
       </Container>
     </footer>
   );

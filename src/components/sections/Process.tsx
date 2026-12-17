@@ -176,7 +176,7 @@ export default function Process() {
       <div className="stage-pin">
         <Container className="stage-grid">
           <div className="stage-copy">
-            <p className="eyebrow mb-3">Process</p>
+            <p className="eyebrow section-eyebrow mb-3">Process</p>
             <h2 id="process-heading" className="text-h2">
               How It Works
             </h2>

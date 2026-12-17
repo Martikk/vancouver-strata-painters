@@ -13,10 +13,10 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --color-paper: #faf8f4; /* page background */
-  --color-surface: #f1eee7; /* alternate section background */
-  --color-line: #ddd8cc; /* borders, dividers */
-  --color-line-strong: #8a8f8c; /* input borders (3:1 on paper) */
+  --color-paper: #f3efe7; /* page background: warm stone, not white */
+  --color-surface: #e9e4d8; /* alternate section background */
+  --color-line: #d5cfc1; /* borders, dividers */
+  --color-line-strong: #7a807d; /* input borders (3:1 on paper) */
   --color-muted: #5a615f; /* secondary text */
   --color-ink: #16201f; /* primary text */
 
@@ -38,12 +38,12 @@
   --color-info: #1d5fa8;
 
   /* Type scale (fluid) */
-  --text-display: clamp(2.375rem, 1.6rem + 3.4vw, 4rem);
-  --text-display--line-height: 1.04;
-  --text-display--letter-spacing: -0.02em;
-  --text-h2: clamp(1.875rem, 1.4rem + 2.1vw, 3rem);
-  --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.015em;
+  --text-display: clamp(2.25rem, 1.3rem + 4.6vw, 4.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-h2: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+  --text-h2--line-height: 1.04;
+  --text-h2--letter-spacing: -0.025em;
   --text-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
   --text-h3--line-height: 1.25;
   --text-lead: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
@@ -69,7 +69,8 @@
   --radius-*: initial;
   --radius-sm: 4px;
   --radius-md: 8px;
-  --radius-lg: 14px;
+  --radius-lg: 28px; /* cards */
+  --radius-pill: 999px; /* actions */
 
   /* Elevation */
   --shadow-*: initial;
@@ -173,7 +174,7 @@
     min-height: 2.75rem;
     padding: 0 1.125rem;
     border: 1px solid transparent;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-pill);
     font-size: var(--text-small);
     font-weight: 600;
     line-height: 1.2;
@@ -471,7 +472,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: rgb(250 248 244 / 0.94);
+    background: rgb(243 239 231 / 0.94);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--color-line);
     box-shadow: var(--shadow-1);
@@ -581,7 +582,7 @@
     inset: auto 0 0 0;
     z-index: 30;
     padding: 0.625rem var(--spacing-edge) calc(0.625rem + env(safe-area-inset-bottom));
-    background: rgb(250 248 244 / 0.97);
+    background: rgb(243 239 231 / 0.97);
     border-top: 1px solid var(--color-line);
     box-shadow: 0 -6px 16px -8px rgb(22 32 31 / 0.18);
     transition:
@@ -1230,6 +1231,58 @@ html.js [data-reveal="coat"].is-in > * {
   .nav-menu > summary .btn-label {
     display: none;
   }
+}
+
+/* ------------------------------------------------------------------
+   HERO, SECTION NUMBERS, CLOSING WORDMARK
+------------------------------------------------------------------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Fills the first screen under the 4.5rem header. */
+  min-height: calc(100svh - 4.5rem);
+}
+.hero-readouts {
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+}
+.on-dark .stat-value {
+  color: #fff;
+}
+.on-dark .stat-label {
+  color: #b9d6d1;
+}
+
+/* Sections after the hero are numbered in their eyebrow. */
+main {
+  counter-reset: section;
+}
+main > section:not(#top) {
+  counter-increment: section;
+}
+main > section:not(#top) .section-eyebrow::before {
+  content: counter(section, decimal-leading-zero) "\2002\2014\2002";
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.wordmark-wrap {
+  margin-top: 3rem;
+  overflow-x: clip;
+}
+.wordmark {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  /* Until the script measures it. */
+  font-size: 9.6vw;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.14);
+}
+.wordmark::before {
+  content: attr(data-text);
 }
 
 /* Page to page (home and council summary): a short cross-fade. */

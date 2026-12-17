@@ -36,7 +36,7 @@ export default function Section({
       <Container>
         <div className="grid-12 items-end">
           <div className="md:col-span-8" {...reveal(0)}>
-            {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
+            {eyebrow && <p className="eyebrow section-eyebrow mb-3">{eyebrow}</p>}
             <h2 id={headingId} className="text-h2">
               {title}
             </h2>

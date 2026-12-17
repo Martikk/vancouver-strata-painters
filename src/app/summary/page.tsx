@@ -41,7 +41,7 @@ export default function SummaryPage() {
             <header className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-brand pb-4 print:flex-nowrap">
               <div>
                 <p className="eyebrow">Council summary</p>
-                <h1 className="mt-1 text-h2">{site.name}</h1>
+                <h1 className="mt-1 text-[2rem] leading-tight tracking-[-0.02em]">{site.name}</h1>
                 <p className="text-small text-muted">
                   Strata &amp; rental painting services across {site.region}
                 </p>
