@@ -30,7 +30,7 @@ export const nav = [
 
 export const hero = {
   eyebrow: "Suite & common-area painting in Metro Vancouver",
-  title: "Suite and common-area painting, scheduled around your residents",
+  title: "Painting for the suites and common areas in your building",
   body: "We repaint single suites, turn units over between tenants, and paint the parts of a building that need it — a hallway, a lobby, a stairwell — for strata councils and property managers across Metro Vancouver.",
 };
 
