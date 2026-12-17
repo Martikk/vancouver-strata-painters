@@ -921,142 +921,140 @@ html.js [data-reveal="coat"].is-in > * {
   justify-self: center;
 }
 .stage-building {
-  --old-wall: #55635f;
-  --old-card: #b4b0a4;
-  --old-glass: #6a7571;
-  --new-wall: #071f1c;
-  --new-card: #faf8f4;
-  --new-glass: #134b45;
+  --old-card: #a9a597;
+  --old-glass: #6f7a76;
+  --wall: #071f1c;
+  --card: #faf8f4;
+  --glass: #134b45;
   --lit: #efd49a;
   container-type: inline-size;
 }
 .stage-roof {
-  position: relative;
   height: 3.2cqw;
   margin-inline: -2.2cqw;
   border-radius: 1cqw;
-  background: var(--old-wall);
-  overflow: hidden;
+  background: var(--wall);
 }
 .stage-facade {
   position: relative;
-  padding: 3cqw 4.2cqw 12cqw;
+  display: grid;
+  gap: 2.2cqw;
+  padding: 3cqw 4.2cqw 13cqw;
   border-radius: 0 0 1.4cqw 1.4cqw;
-  background: var(--old-wall);
-}
-.stage-roof [data-trim],
-.stage-door [data-trim] {
-  position: absolute;
-  inset: 0;
-  background: var(--new-wall);
-}
-.stage-base {
-  /* The fresh wall colour around the rows arrives with the trim. */
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--new-wall);
+  background: var(--wall);
 }
 .stage-floor-no {
   display: none;
-}
-.stage-row {
-  position: relative;
-  margin-inline: -4.2cqw;
-  overflow: hidden;
 }
 .stage-floor {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 1.8cqw;
-  padding: 1.1cqw 4.2cqw;
-  background: var(--old-wall);
 }
-.stage-floor.is-fresh {
-  background: var(--new-wall);
-}
-.stage-suite {
+.stage-suite,
+.stage-wipe-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2.4cqw;
   padding: 3cqw 0 2.6cqw;
   border-radius: 0.9cqw;
+  background: var(--card);
+}
+.stage-suite {
+  position: relative;
+}
+/* The suites in scope start out dull; the fresh coat is wiped over them. */
+.stage-suite.is-target {
   background: var(--old-card);
 }
-.is-fresh .stage-suite {
-  background: var(--new-card);
-}
 .stage-window {
+  position: relative;
   width: 56%;
   aspect-ratio: 5 / 6;
-  background: linear-gradient(90deg, var(--old-glass) 46%, transparent 46% 54%, var(--old-glass) 54%);
-}
-.is-fresh .stage-window {
-  background: linear-gradient(90deg, var(--new-glass) 46%, transparent 46% 54%, var(--new-glass) 54%);
-}
-.is-fresh .stage-window.is-lit {
-  background: linear-gradient(90deg, var(--lit) 46%, transparent 46% 54%, var(--lit) 54%);
+  background: linear-gradient(90deg, var(--glass) 46%, transparent 46% 54%, var(--glass) 54%);
 }
 .stage-rail {
   width: 76%;
   height: 0.7cqw;
   border-radius: 999px;
+  background: var(--glass);
+}
+.stage-suite.is-target > .stage-window {
+  background: linear-gradient(90deg, var(--old-glass) 46%, transparent 46% 54%, var(--old-glass) 54%);
+}
+.stage-suite.is-target > .stage-rail {
   background: var(--old-glass);
 }
-.is-fresh .stage-rail {
-  background: var(--new-glass);
+.stage-lit {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--lit) 46%, transparent 46% 54%, var(--lit) 54%);
 }
 .stage-wipe,
 .stage-wipe-inner,
-.stage-edge,
-.stage-ring {
+.stage-edge {
   position: absolute;
   inset: 0;
 }
 .stage-wipe {
   overflow: hidden;
+  border-radius: 0.9cqw;
 }
 .stage-edge {
-  border-right: 0.9cqw solid #fff;
+  border-right: 0.8cqw solid #fff;
   opacity: 0;
   pointer-events: none;
 }
 .stage-ring {
-  inset: 0.3cqw 1.6cqw;
+  position: absolute;
+  inset: -1.1cqw;
   border: 0.5cqw solid #fff;
-  border-radius: 1.2cqw;
+  border-radius: 1.6cqw;
   opacity: 0;
 }
 .stage-mark {
   position: absolute;
-  left: 5.4cqw;
-  top: 2cqw;
-  padding: 0.5cqw 1.6cqw;
+  top: -2cqw;
+  right: -2cqw;
+  z-index: 1;
+  display: flex;
+  width: max(1rem, 5cqw);
+  height: max(1rem, 5cqw);
+  align-items: center;
+  justify-content: center;
   border-radius: 999px;
   background: #fff;
   color: var(--color-brand-deep);
-  font-size: max(0.625rem, 2.3cqw);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  white-space: nowrap;
+  font-size: max(0.625rem, 2.6cqw);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
   opacity: 0;
 }
-.stage-door {
+/* The lobby: a wide ground-floor entrance under the suites. */
+.stage-lobby {
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: 13cqw;
-  height: 9cqw;
-  margin-left: -6.5cqw;
+  width: 34cqw;
+  height: 9.5cqw;
+  margin-left: -17cqw;
   border-radius: 1cqw 1cqw 0 0;
-  background: var(--old-glass);
-  overflow: hidden;
+  background: linear-gradient(90deg, var(--old-glass) 31%, var(--old-card) 31% 34%, var(--old-glass) 34% 66%, var(--old-card) 66% 69%, var(--old-glass) 69%);
 }
-.stage-door [data-trim] {
-  background: linear-gradient(90deg, #2c4d49 48%, var(--new-wall) 48% 52%, #2c4d49 52%);
+.stage-lobby .stage-wipe {
+  border-radius: 1cqw 1cqw 0 0;
+}
+.stage-lobby .stage-wipe-inner {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+.stage-lobby-fresh {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--lit) 31%, var(--card) 31% 34%, var(--lit) 34% 66%, var(--card) 66% 69%, var(--lit) 69%);
 }
 .stage-readout {
   display: flex;
@@ -1165,7 +1163,7 @@ html.js [data-reveal="coat"].is-in > * {
     transform: translate3d(100%, 0, 0);
     will-change: transform;
   }
-  html.js .stage [data-trim] {
+  html.js .stage [data-lit] {
     opacity: 0;
   }
   html.js .stage-floor-no {
@@ -1394,4 +1392,268 @@ html.js [data-countup].is-in {
   a {
     text-decoration: none;
   }
+}
+
+/* ------------------------------------------------------------------
+   HERO ROOM
+   One room, painted in five roller passes. Same palette as the Process
+   stage: dull old coat, cream fresh coat, white roller edge, warm light.
+   Default state is the finished room; the loop only runs when motion
+   is welcome. Transform and opacity only.
+   ------------------------------------------------------------------ */
+.room {
+  --old: #a9a597;
+  --fresh: #faf8f4;
+  --trim: #134b45;
+  --dark: #071f1c;
+  --lit: #efd49a;
+  position: relative;
+  height: 100%;
+  width: 100%;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--dark);
+}
+.room-wall {
+  position: absolute;
+  inset: 0 0 24% 0;
+  background: var(--old);
+}
+.room-fresh,
+.room-tape {
+  position: absolute;
+  inset: 0;
+}
+.room-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20.2%;
+  background: var(--fresh);
+  transform-origin: 50% 0;
+}
+.room-band-1,
+.room-band-3 {
+  transform-origin: 50% 100%;
+}
+.room-band-1 { left: 20%; }
+.room-band-2 { left: 40%; }
+.room-band-3 { left: 60%; }
+.room-band-4 { left: 80%; width: 20%; }
+.room-floor {
+  position: absolute;
+  inset: 76% 0 0 0;
+  background: var(--dark);
+}
+.room-cloth {
+  position: absolute;
+  inset: 0 4% auto 4%;
+  height: 34%;
+  border-radius: 0 0 1.5cqw 1.5cqw;
+  background: #d5cfc1;
+  opacity: 0;
+}
+.room-skirting {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3.2%;
+  background: var(--trim);
+}
+.room-window {
+  position: absolute;
+  left: 11%;
+  top: 20%;
+  width: 27%;
+  height: 40%;
+  border: 1.4cqw solid var(--trim);
+  border-radius: 1cqw;
+  background: linear-gradient(90deg, #b9d6d1 48%, var(--trim) 48% 52%, #b9d6d1 52%);
+}
+.room-door {
+  position: absolute;
+  right: 9%;
+  bottom: 0;
+  width: 19%;
+  height: 66%;
+  border-radius: 1cqw 1cqw 0 0;
+  background: var(--trim);
+}
+.room-knob {
+  position: absolute;
+  left: 14%;
+  top: 52%;
+  width: 2.2cqw;
+  height: 2.2cqw;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+/* Painter's tape: a line just outside the trim, gone at sign-off. */
+.room-tape {
+  inset: -2.6cqw;
+  border: 1.1cqw solid #6fa8c9;
+  border-radius: 1.4cqw;
+  opacity: 0;
+}
+.room-door .room-tape {
+  inset: -1.2cqw -1.2cqw 0;
+  border-bottom: 0;
+}
+.room-cord {
+  position: absolute;
+  left: 54%;
+  top: 0;
+  width: 0.5cqw;
+  height: 12%;
+  margin-left: -0.25cqw;
+  background: var(--trim);
+}
+.room-shade {
+  position: absolute;
+  left: 54%;
+  top: 12%;
+  width: 11cqw;
+  height: 5cqw;
+  margin-left: -5.5cqw;
+  border-radius: 5.5cqw 5.5cqw 0.6cqw 0.6cqw;
+  background: var(--trim);
+}
+.room-glow {
+  position: absolute;
+  left: 54%;
+  top: 14%;
+  width: 44cqw;
+  height: 44cqw;
+  margin-left: -22cqw;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgb(239 212 154 / 0.85), rgb(239 212 154 / 0));
+}
+.room-art {
+  position: absolute;
+  left: 46%;
+  top: 44%;
+  width: 16%;
+  height: 22%;
+  border: 1.1cqw solid var(--trim);
+  border-radius: 0.6cqw;
+  background: linear-gradient(160deg, var(--lit) 55%, var(--color-accent) 55%);
+}
+/* The roller: a track one band wide steps across the wall; inside it a
+   carriage the height of the wall carries the roller down and back up,
+   so the roller always sits on the wet edge of the band it is painting. */
+.room-track,
+.room-carriage {
+  position: absolute;
+  inset: 0;
+}
+.room-track {
+  right: auto;
+  width: 20%;
+  opacity: 0;
+}
+.room-roller {
+  position: absolute;
+  inset: -2.4cqw 4% auto 4%;
+  height: 4.8cqw;
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: 0 0.6cqw 0 rgb(7 31 28 / 0.18);
+}
+.room-handle {
+  position: absolute;
+  left: 50%;
+  top: 2.4cqw;
+  width: 1.4cqw;
+  height: 15cqw;
+  margin-left: -0.7cqw;
+  border-radius: 999px;
+  background: var(--trim);
+}
+
+/* Each pass opens on the finished room, fades back to the old coat,
+   paints it again and ends finished. Two passes, then it rests there,
+   so nothing keeps moving beside the text. */
+@media (prefers-reduced-motion: no-preference) {
+  .room-band,
+  .room-fresh,
+  .room-track,
+  .room-carriage,
+  .room-early,
+  .room-late {
+    /* Longhands: the minifier collapses a nameless shorthand to "none". */
+    animation-duration: 12s;
+    animation-timing-function: linear;
+    animation-delay: 900ms;
+    animation-iteration-count: 2;
+    animation-fill-mode: both;
+  }
+  .room-band-0 { animation-name: room-band-0; }
+  .room-band-1 { animation-name: room-band-1; }
+  .room-band-2 { animation-name: room-band-2; }
+  .room-band-3 { animation-name: room-band-3; }
+  .room-band-4 { animation-name: room-band-4; }
+  .room-fresh { animation-name: room-fresh; }
+  .room-track { animation-name: room-track; }
+  .room-carriage { animation-name: room-carriage; }
+  .room-early { animation-name: room-early; }
+  .room-late { animation-name: room-late; }
+}
+@keyframes room-band-0 {
+  0%, 7% { transform: scaleY(1); }
+  7.5%, 18% { transform: scaleY(0); }
+  28%, 100% { transform: scaleY(1); }
+}
+@keyframes room-band-1 {
+  0%, 7% { transform: scaleY(1); }
+  7.5%, 29% { transform: scaleY(0); }
+  38%, 100% { transform: scaleY(1); }
+}
+@keyframes room-band-2 {
+  0%, 7% { transform: scaleY(1); }
+  7.5%, 39% { transform: scaleY(0); }
+  48%, 100% { transform: scaleY(1); }
+}
+@keyframes room-band-3 {
+  0%, 7% { transform: scaleY(1); }
+  7.5%, 49% { transform: scaleY(0); }
+  58%, 100% { transform: scaleY(1); }
+}
+@keyframes room-band-4 {
+  0%, 7% { transform: scaleY(1); }
+  7.5%, 59% { transform: scaleY(0); }
+  68%, 100% { transform: scaleY(1); }
+}
+/* The fresh coat fades away first, so the bands can reset unseen. */
+@keyframes room-fresh {
+  0% { opacity: 1; }
+  7%, 7.5% { opacity: 0; }
+  8%, 100% { opacity: 1; }
+}
+@keyframes room-track {
+  0%, 13% { opacity: 0; transform: translate3d(0, 0, 0); }
+  17% { opacity: 1; }
+  28% { transform: translate3d(0, 0, 0); }
+  29%, 38% { transform: translate3d(100%, 0, 0); }
+  39%, 48% { transform: translate3d(200%, 0, 0); }
+  49%, 58% { transform: translate3d(300%, 0, 0); }
+  59% { transform: translate3d(400%, 0, 0); }
+  68% { opacity: 1; }
+  73%, 100% { opacity: 0; transform: translate3d(400%, 0, 0); }
+}
+@keyframes room-carriage {
+  0%, 18% { transform: translate3d(0, 0, 0); }
+  28%, 29% { transform: translate3d(0, 100%, 0); }
+  38%, 39% { transform: translate3d(0, 0, 0); }
+  48%, 49% { transform: translate3d(0, 100%, 0); }
+  58%, 59% { transform: translate3d(0, 0, 0); }
+  68%, 100% { transform: translate3d(0, 100%, 0); }
+}
+@keyframes room-early {
+  0%, 8% { opacity: 0; }
+  14%, 70% { opacity: 1; }
+  76%, 100% { opacity: 0; }
+}
+@keyframes room-late {
+  0% { opacity: 1; }
+  7%, 76% { opacity: 0; }
+  84%, 100% { opacity: 1; }
 }

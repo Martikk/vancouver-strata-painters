@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { ArrowRight, FileText } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import RoomLoop from "@/components/ui/RoomLoop";
 import Stat from "@/components/ui/Stat";
 import { hero, proof } from "@/content/site";
 
@@ -37,7 +38,7 @@ export default function Hero() {
             </p>
             <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row" style={step(2)}>
               <Button href="#quote" size="lg" track="request_quote" trackLocation="hero">
-                Request a building quote
+                Request a quote
                 <ArrowRight className="btn-arrow h-4 w-4" aria-hidden="true" />
               </Button>
               <Button
@@ -55,33 +56,7 @@ export default function Hero() {
 
           <div className="md:col-span-4">
             <div className="hero-coat aspect-[4/3] overflow-hidden rounded-lg border border-white/15 bg-surface md:aspect-square">
-              {/* Silent 8 s loop (square source, safe for 4:5 and 4:3 crops). */}
-              <video
-                data-hero-loop
-                className="h-full w-full object-cover motion-reduce:hidden"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster="/video/hero-loop-poster.jpg"
-                width={1080}
-                height={1080}
-                aria-label="Animation: a strata building repainted suite by suite while residents stay home"
-              >
-                <source src="/video/hero-loop.webm" type="video/webm" />
-                <source src="/video/hero-loop.mp4" type="video/mp4" />
-              </video>
-              {/* Reduced motion: the finished building as a still. A plain
-                  img because next/image has no optimizer in a static export. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/video/hero-loop-poster.jpg"
-                width={1080}
-                height={1080}
-                alt="Illustration of a freshly repainted strata building"
-                className="hidden h-full w-full object-cover motion-reduce:block"
-              />
+              <RoomLoop />
             </div>
           </div>
         </div>

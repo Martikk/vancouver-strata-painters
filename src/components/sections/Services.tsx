@@ -17,8 +17,8 @@ export default function Services() {
       id="services"
       tone="surface"
       eyebrow="Services"
-      title="Painting Services for Buildings, Not Just Rooms"
-      intro="Whatever stage your building is at — a single suite turnover or a multi-year repaint cycle — we scope it around your operations."
+      title="Painting for the Suites and Spaces Inside Your Building"
+      intro="One suite between tenants, or one hallway that has seen better days — we scope the job around your residents. We don't take on full-building repaints."
     >
       <ul className="grid-12">
         {services.map((service, index) => {
