@@ -10,7 +10,7 @@ export default function QuoteSection() {
       <Container>
         <div className="grid-12 items-start">
           <div className="md:col-span-5" {...reveal(0)}>
-            <p className="eyebrow mb-3">Request a quote</p>
+            <p className="eyebrow section-eyebrow mb-3">Request a quote</p>
             <h2 id="quote-heading" className="text-h2">
               Get a Quote for Your Building
             </h2>

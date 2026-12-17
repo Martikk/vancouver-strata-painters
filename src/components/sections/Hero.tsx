@@ -10,16 +10,20 @@ const word = (i: number) => ({ "--w": i }) as CSSProperties;
 
 export default function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-heading" className="bg-paper">
-      <Container className="pt-8 pb-12 md:pt-12 md:pb-16">
-        <div className="grid-12 items-center">
-          <div className="md:col-span-7">
+    <section
+      id="top"
+      aria-labelledby="hero-heading"
+      className="hero on-dark bg-brand-deep text-white"
+    >
+      <Container className="pt-10 pb-10 md:pt-14 md:pb-12">
+        <div className="grid-12 items-end">
+          <div className="md:col-span-8">
             <p className="eyebrow hero-in" style={step(0)}>
               {hero.eyebrow}
             </p>
             {/* Words settle one after another. They only move, never fade,
                 so the headline (the LCP element) is painted from the first frame. */}
-            <h1 id="hero-heading" className="mt-4 text-display">
+            <h1 id="hero-heading" className="mt-5 text-display">
               {hero.title.split(" ").map((text, index) => (
                 <span key={index}>
                   <span className="hero-word" style={word(index)}>
@@ -28,7 +32,7 @@ export default function Hero() {
                 </span>
               ))}
             </h1>
-            <p className="hero-in mt-6 max-w-[56ch] text-lead text-muted" style={step(1)}>
+            <p className="hero-in mt-7 max-w-[52ch] text-lead text-white/85" style={step(1)}>
               {hero.body}
             </p>
             <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row" style={step(2)}>
@@ -39,7 +43,7 @@ export default function Hero() {
               <Button
                 href="/summary"
                 size="lg"
-                variant="secondary"
+                variant="inverse"
                 track="council_summary"
                 trackLocation="hero"
               >
@@ -49,8 +53,8 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="md:col-span-5">
-            <div className="hero-coat aspect-[4/3] overflow-hidden rounded-lg border border-line bg-surface md:aspect-[4/5]">
+          <div className="md:col-span-4">
+            <div className="hero-coat aspect-[4/3] overflow-hidden rounded-lg border border-white/15 bg-surface md:aspect-square">
               {/* Silent 8 s loop (square source, safe for 4:5 and 4:3 crops). */}
               <video
                 data-hero-loop
@@ -83,7 +87,7 @@ export default function Hero() {
         </div>
 
         <dl
-          className="hero-in mt-10 grid gap-x-10 gap-y-6 border-t border-line pt-8 sm:grid-cols-3"
+          className="hero-readouts hero-in mt-10 grid gap-x-10 gap-y-6 pt-8 sm:grid-cols-3 md:mt-14"
           style={step(3)}
         >
           {proof.map((item) => (
