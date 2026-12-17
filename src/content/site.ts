@@ -16,7 +16,7 @@ export const site = {
   email: "quotes@harbourlinepainting.ca",
   region: "Metro Vancouver",
   description:
-    "A two-painter crew for strata councils and property managers across Metro Vancouver. Suite repaints, turnovers between tenants, and common-area painting, scheduled around your residents. WorkSafeBC insured.",
+    "Suite repaints, turnovers between tenants, and common-area painting for strata councils and property managers across Metro Vancouver, scheduled around your residents. WorkSafeBC insured.",
 } as const;
 
 export const nav = [
@@ -30,8 +30,8 @@ export const nav = [
 
 export const hero = {
   eyebrow: "Suite & common-area painting in Metro Vancouver",
-  title: "Two painters for the suites and common areas in your building",
-  body: "We're a two-person crew. We repaint single suites, turn units over between tenants, and paint the parts of a building that need it — a hallway, a lobby, a stairwell — for strata councils and property managers across Metro Vancouver.",
+  title: "Suite and common-area painting, scheduled around your residents",
+  body: "We repaint single suites, turn units over between tenants, and paint the parts of a building that need it — a hallway, a lobby, a stairwell — for strata councils and property managers across Metro Vancouver.",
 };
 
 export type Stat = {
@@ -93,9 +93,9 @@ export const reasons = [
   },
   {
     icon: "user",
-    title: "The same two painters",
+    title: "One point of contact",
     description:
-      "You deal with the people doing the work — the same two painters on every job, not a new crew every time.",
+      "You deal directly with the painters doing the work — the same crew on every job, not a new one every time.",
   },
   {
     icon: "percent",
@@ -202,7 +202,7 @@ export type Faq = { q: string; a: string; placeholder?: boolean };
 export const faqs: Faq[] = [
   {
     q: "Do you repaint whole buildings?",
-    a: "No. We're a two-person crew, so we take on single suites and individual parts of a building — a hallway, a lobby, a stairwell, an amenity room. A full-building repaint needs a larger contractor.",
+    a: "No. We take on single suites and individual parts of a building — a hallway, a lobby, a stairwell, an amenity room. We don't do full-building repaints.",
   },
   {
     q: "Can you work around residents in an occupied building?",
@@ -230,7 +230,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Who will council or our property manager deal with?",
-    a: "The two painters doing the work. It's the same two people on every job, not a new crew every time.",
+    a: "The painters doing the work. It's the same crew on every job, not a new one every time.",
   },
   {
     q: "What warranty do you provide?",

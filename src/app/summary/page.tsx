@@ -121,7 +121,7 @@ export default function SummaryPage() {
                 <h2 className="mt-5 text-h3">Working in occupied buildings</h2>
                 <p className="mt-2 text-small text-muted">
                   Evening, weekend, and phased scheduling. Low-VOC, odour-conscious paint. The same
-                  two painters on every job.
+                  crew on every job.
                 </p>
               </section>
             </div>

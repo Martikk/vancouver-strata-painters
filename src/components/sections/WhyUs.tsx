@@ -28,7 +28,7 @@ export default function WhyUs() {
       id="why-us"
       eyebrow="Why us"
       title="Why Property Managers & Strata Councils Choose Us"
-      intro="A small crew for buildings with regular turnover and upkeep — the same two people every time."
+      intro="A small crew for buildings with regular turnover and upkeep — the same people every time."
     >
       <div className="grid-12 items-start">
         <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 md:col-span-7">
