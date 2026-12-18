@@ -1,7 +1,8 @@
-import { Mail, PaintRoller, Phone } from "lucide-react";
+import AnalyticsChoice from "@/components/AnalyticsChoice";
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Wordmark from "@/components/ui/Wordmark";
-import { cities, nav, site } from "@/content/site";
+import { nav, site } from "@/content/site";
 
 export default function Footer() {
   return (
@@ -10,14 +11,11 @@ export default function Footer() {
         <div className="grid-12">
           <div className="md:col-span-4">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-md bg-white/15">
-                <PaintRoller className="h-5 w-5" aria-hidden="true" />
-              </span>
+              <span className="brand-monogram" aria-hidden="true" />
               <span className="font-display text-h3 font-semibold">{site.name}</span>
             </div>
             <p className="mt-4 max-w-[36ch] text-small text-white/85">
-              Strata &amp; rental painting services across Metro Vancouver. WorkSafeBC insured and
-              licensed.
+              {site.description}
             </p>
           </div>
 
@@ -25,30 +23,7 @@ export default function Footer() {
             <h2 className="font-text text-small font-semibold tracking-wide uppercase text-white/85">
               Contact
             </h2>
-            <ul className="mt-2 flex flex-col">
-              <li>
-                <a
-                  href={site.phoneHref}
-                  className="link inline-flex min-h-11 items-center gap-2"
-                  data-track="call"
-                  data-track-location="footer"
-                >
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  {site.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="link inline-flex min-h-11 items-center gap-2 break-all"
-                  data-track="email"
-                  data-track-location="footer"
-                >
-                  <Mail className="h-4 w-4 flex-none" aria-hidden="true" />
-                  {site.email}
-                </a>
-              </li>
-            </ul>
+            <Link className="inline-flex min-h-11 items-center underline" href="/#quote">Request a quote</Link>
           </div>
 
           <div className="md:col-span-2">
@@ -64,9 +39,9 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <a href="/summary" className="inline-flex min-h-11 items-center text-small text-white hover:underline">
+                <Link href="/summary" className="inline-flex min-h-11 items-center text-small text-white hover:underline">
                   Council summary
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -75,7 +50,7 @@ export default function Footer() {
             <h2 className="font-text text-small font-semibold tracking-wide uppercase text-white/85">
               Service area
             </h2>
-            <p className="mt-4 text-small leading-relaxed text-white/85">{cities.join(" · ")}</p>
+            <p className="mt-4 text-small leading-relaxed text-white/85">{site.region}, BC</p>
           </div>
         </div>
 
@@ -84,6 +59,7 @@ export default function Footer() {
           property managers.
         </p>
         <Wordmark>{site.name}</Wordmark>
+        <AnalyticsChoice />
       </Container>
     </footer>
   );

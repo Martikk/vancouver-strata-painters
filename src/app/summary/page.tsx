@@ -1,18 +1,17 @@
+import Link from "next/link";
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
 import PrintButton from "@/components/PrintButton";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
 import MobileCtaBar from "@/components/sections/MobileCtaBar";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
-import { PlaceholderTag } from "@/components/ui/Placeholder";
-import { cities, processSteps, services, site, trust } from "@/content/site";
+import { processSteps, services, site, checklist } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "One-Page Council Summary",
   description:
-    "A printable one-page summary of Harbourline Painting's strata services, process, insurance and contact details to bring to your council meeting.",
+    "A printable one-page summary of Harbourline Painting's strata services, process and planning checklist to bring to your council meeting.",
   alternates: { canonical: "/summary" },
   openGraph: { url: "/summary", title: "One-Page Council Summary" },
 };
@@ -47,12 +46,7 @@ export default function SummaryPage() {
                 </p>
               </div>
               <address className="text-small not-italic print:text-right">
-                <a href={site.phoneHref} className="flex min-h-11 items-center font-semibold print:min-h-0 print:justify-end">
-                  {site.phoneDisplay}
-                </a>
-                <a href={`mailto:${site.email}`} className="flex min-h-11 items-center break-all print:min-h-0 print:justify-end">
-                  {site.email}
-                </a>
+                <Link href="/#quote" className="link">Request a painting quote</Link>
               </address>
             </header>
 
@@ -62,7 +56,7 @@ export default function SummaryPage() {
                   What we do
                 </h2>
                 <ul className="mt-2 flex flex-col gap-2 text-small">
-                  {services.map((service) => (
+                  {services.slice(2).map((service) => (
                     <li key={service.title}>
                       <strong>{service.title}.</strong>{" "}
                       <span className="text-muted">{service.description}</span>
@@ -90,24 +84,12 @@ export default function SummaryPage() {
 
               <section aria-labelledby="sum-trust">
                 <h2 id="sum-trust" className="text-h3">
-                  Insurance &amp; assurance
+                  Council checklist
                 </h2>
                 <ul className="mt-2 flex flex-col gap-2 text-small">
-                  {trust.map((item) => (
+                  {checklist.map((item) => (
                     <li key={item.label} className="flex gap-2">
-                      {item.placeholder ? (
-                        <span className="mt-1 h-3.5 w-3.5 flex-none rounded-full border border-dashed border-warning" />
-                      ) : (
-                        <Check className="mt-0.5 h-4 w-4 flex-none text-success" aria-hidden="true" />
-                      )}
-                      <span>
-                        <strong>{item.label}.</strong>{" "}
-                        {item.placeholder ? (
-                          <PlaceholderTag>To be confirmed</PlaceholderTag>
-                        ) : (
-                          <span className="text-muted">{item.detail}</span>
-                        )}
-                      </span>
+                      <span><strong>{item.label}.</strong> {item.detail}</span>
                     </li>
                   ))}
                 </ul>
@@ -117,11 +99,10 @@ export default function SummaryPage() {
                 <h2 id="sum-area" className="text-h3">
                   Service area
                 </h2>
-                <p className="mt-2 text-small text-muted">{cities.join(", ")}.</p>
+                <p className="mt-2 text-small text-muted">{site.region}, BC.</p>
                 <h2 className="mt-5 text-h3">Working in occupied buildings</h2>
                 <p className="mt-2 text-small text-muted">
-                  Evening, weekend, and phased scheduling. Low-VOC, odour-conscious paint. The same
-                  crew on every job.
+                  Include access restrictions and resident notice requirements in the request.
                 </p>
               </section>
             </div>
@@ -139,8 +120,7 @@ export default function SummaryPage() {
 
             <p className="mt-6 text-small">
               <strong>Next step:</strong> request a quote at{" "}
-              <span className="font-semibold">{site.url.replace("https://", "")}</span> or call{" "}
-              {site.phoneDisplay}. We follow up within one business day.
+              <span className="font-semibold">{site.url.replace("https://", "")}</span>.
             </p>
           </article>
         </Container>

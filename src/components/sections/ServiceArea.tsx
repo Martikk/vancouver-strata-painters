@@ -1,26 +1,22 @@
-import { MapPin } from "lucide-react";
+import Link from "next/link";
+import { localPages, guides } from "@/content/painting";
 import Section from "@/components/ui/Section";
-import { cities } from "@/content/site";
-import { reveal } from "@/lib/reveal";
 
 export default function ServiceArea() {
   return (
     <Section
       id="service-area"
       eyebrow="Service area"
-      title="Serving Strata & Rental Buildings Across Metro Vancouver"
-      intro="If your building is in one of these municipalities, we can typically schedule a walkthrough within the week."
+      title="Interior painting in Metro Vancouver"
+      intro="Include your municipality and neighbourhood in your quote request so we can confirm availability at your address."
     >
-      <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-4" {...reveal(0)}>
-        {cities.map((city) => (
-          <li
-            key={city}
-            className="flex min-h-12 items-center gap-2.5 border-b border-line py-3 font-medium"
-          >
-            <MapPin className="h-4 w-4 flex-none text-brand" aria-hidden="true" />
-            {city}
-          </li>
-        ))}
+      {localPages.length > 0 && <ul className="mb-6 flex flex-wrap gap-5">
+        {localPages.map(page => <li key={page.slug}><Link prefetch={false} className="link" href={"/" + page.slug}>{page.city} →</Link></li>)}
+      </ul>}
+      <a href="#quote" className="link inline-flex min-h-11 items-center">Check availability</a>
+      <h3 className="text-h3 mt-10">Painting guides</h3>
+      <ul className="mt-4 space-y-3">
+        {guides.map(page=><li key={page.slug}><Link prefetch={false} className="link" href={"/"+page.slug}>{page.name} →</Link></li>)}
       </ul>
     </Section>
   );

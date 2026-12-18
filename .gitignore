@@ -43,3 +43,5 @@ next-env.d.ts
 # cloudflare
 .wrangler/
 .dev.vars
+/public/room-cache/
+/public/img/coast-portrait.avif

@@ -21,8 +21,7 @@ export default function ThanksPage() {
           <CircleCheck className="h-10 w-10 text-success" aria-hidden="true" />
           <h1 className="mt-4 text-h2">Request received</h1>
           <p className="mt-4 text-lead text-muted">
-            We&apos;ll follow up within one business day to schedule a walkthrough for your
-            building.
+            We’ll contact you to discuss your painting project.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/summary">Get the one-page council summary</Button>

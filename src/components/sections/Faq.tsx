@@ -10,7 +10,7 @@ export default function Faq() {
       id="faq"
       tone="surface"
       eyebrow="FAQ"
-      title="Questions councils ask before they vote"
+      title="Interior painting questions"
       aside={
         <Button href="#quote" variant="secondary" track="request_quote" trackLocation="faq">
           Ask us something else

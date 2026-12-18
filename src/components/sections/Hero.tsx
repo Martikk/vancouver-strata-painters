@@ -1,75 +1,73 @@
-import type { CSSProperties } from "react";
-import { ArrowRight, FileText } from "lucide-react";
-import Button from "@/components/ui/Button";
-import Container from "@/components/ui/Container";
-import RoomLoop from "@/components/ui/RoomLoop";
-import Stat from "@/components/ui/Stat";
-import { hero, proof } from "@/content/site";
+"use client";
 
-const step = (i: number) => ({ "--i": i }) as CSSProperties;
-const word = (i: number) => ({ "--w": i }) as CSSProperties;
+
+import { useRef, useState } from "react";
+import { ArrowDown, ArrowUpRight, Moon, Play, Sun, X } from "lucide-react";
+import {useRoom} from "../ui/RoomState";
+import {shades} from "../ui/PaintPreview";
+import Button from "@/components/ui/Button";
+import { hero } from "@/content/site";
+import { track } from "@/lib/analytics";
 
 export default function Hero() {
-  return (
-    <section
-      id="top"
-      aria-labelledby="hero-heading"
-      className="hero on-dark bg-brand-deep text-white"
-    >
-      <Container className="pt-10 pb-10 md:pt-14 md:pb-12">
-        <div className="grid-12 items-end">
-          <div className="md:col-span-8">
-            <p className="eyebrow hero-in" style={step(0)}>
-              {hero.eyebrow}
-            </p>
-            {/* Words settle one after another. They only move, never fade,
-                so the headline (the LCP element) is painted from the first frame. */}
-            <h1 id="hero-heading" className="mt-5 text-display">
-              {hero.title.split(" ").map((text, index) => (
-                <span key={index}>
-                  <span className="hero-word" style={word(index)}>
-                    {text}
-                  </span>{" "}
-                </span>
-              ))}
-            </h1>
-            <p className="hero-in mt-7 max-w-[52ch] text-lead text-white/85" style={step(1)}>
-              {hero.body}
-            </p>
-            <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row" style={step(2)}>
-              <Button href="#quote" size="lg" track="request_quote" trackLocation="hero">
-                Request a quote
-                <ArrowRight className="btn-arrow h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button
-                href="/summary"
-                size="lg"
-                variant="inverse"
-                track="council_summary"
-                trackLocation="hero"
-              >
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                One-page council summary
-              </Button>
-            </div>
-          </div>
+  const portrait="(max-width: 47.99rem) and (max-aspect-ratio: 2/3)";
+  const {ready,colours,setColours,evening,setEvening}=useRoom();
+  const [target,setTarget]=useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const film = useRef<HTMLVideoElement>(null);
 
-          <div className="md:col-span-4">
-            <div className="hero-coat aspect-[4/3] overflow-hidden rounded-lg border border-white/15 bg-surface md:aspect-square">
-              <RoomLoop />
-            </div>
+  return (
+    <section id="top" className="coast-hero on-dark" aria-labelledby="hero-heading">
+      {(evening && !ready ? ["day","evening"] : ["day"]).map(time => (
+        <picture key={time}>
+          {time==="day" && <source media={portrait} type="image/avif" srcSet="/img/coast-portrait.avif" />}
+          <img className="coast-view" alt="" width="1536" height="1024"
+          src={`/img/coast-${time}.webp`} fetchPriority={time==="day" ? "high" : "low"}
+          style={{ opacity:time==="day" || evening ? 1 : 0 }} />
+        </picture>
+      ))}
+      <div className="coast-inner">
+        <div className="coast-copy">
+          <p className="eyebrow">{hero.eyebrow}</p>
+          <h1 id="hero-heading">Interior painters<br/> in <em>Metro Vancouver</em></h1>
+          <p>From a single suite to a shared lobby, we paint homes, rental properties and commercial interiors.</p>
+          <div className="coast-actions">
+            <Button href="#quote" size="lg" track="request_quote" trackLocation="hero">Request a quote <ArrowUpRight size={18} /></Button>
+            <Button href="#estimate" size="lg" variant="inverse" track="open_estimate" trackLocation="hero">Open Paint Studio</Button>
           </div>
         </div>
-
-        <dl
-          className="hero-readouts hero-in mt-10 grid gap-x-10 gap-y-6 pt-8 sm:grid-cols-3 md:mt-14"
-          style={step(3)}
-        >
-          {proof.map((item) => (
-            <Stat key={item.label} {...item} />
-          ))}
-        </dl>
-      </Container>
+        <div className="hero-paint" data-ready={ready}>
+          <div className="coast-switch" role="group" aria-label="Choose a surface">
+            {["Walls","Ceiling"].map((name,i)=><button key={name} aria-pressed={target===i} onClick={()=>setTarget(i)}>{name}</button>)}
+          </div>
+          <div className="hero-swatches">
+            {[0,1,2,3,4].map(i=><button key={i} aria-label={shades[i][0]} aria-pressed={colours[target]===i}
+              onClick={()=>{setColours(colours.map((c,j)=>j===target?i:c));track("colour_selected",{shade:shades[i][0],surface:target?"Ceilings":"Walls"});}}>
+              <span style={{background:shades[i][1]}}/>
+            </button>)}
+          </div>
+          <span aria-live="polite">{shades[colours[target]][0]}</span>
+        </div>
+        <div className="coast-bottom">
+          <div className="coast-switch" role="group" aria-label="Room lighting">
+            <button type="button" aria-pressed={!evening} onClick={()=>setEvening(false)}><Sun size={16}/>Day</button>
+            <button type="button" aria-pressed={evening} onClick={()=>setEvening(true)}><Moon size={16}/>Evening</button>
+          </div>
+          <button className="coast-play" onClick={()=>{
+            dialog.current?.showModal();
+            if (film.current) {
+              film.current.currentTime = 0;
+              void film.current.play().catch(()=>{});
+            }
+            track("film_open");
+          }}><Play size={15} fill="currentColor"/> Watch the film <span>00:24</span></button>
+          <a className="coast-down" href="#process">How it works <ArrowDown size={16}/></a>
+        </div>
+      </div>
+      <dialog ref={dialog} className="coast-dialog" onClose={()=>film.current?.pause()} aria-label="Interior painting demonstration">
+        <button aria-label="Close film" onClick={()=>dialog.current?.close()}><X/></button>
+        <video ref={film} src="/video/coast-room.mp4" muted playsInline controls preload="none" aria-label="3D demonstration of painting the ceiling and walls" />
+      </dialog>
     </section>
   );
 }

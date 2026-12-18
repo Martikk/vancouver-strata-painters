@@ -1,166 +1,69 @@
-/**
- * All site copy and facts live here so pages are composed from data.
- *
- * `placeholder: true` marks something the previous site did not state.
- * It renders with a visible "Placeholder" tag and is left out of
- * structured data until it is filled in.
- */
-
 export const site = {
   name: "Harbourline Painting",
-  division: "Suite & common-area painting",
-  // PLACEHOLDER: confirm the production domain (derived from the email address).
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.harbourlinepainting.ca",
-  phoneDisplay: "(604) 555-0142",
-  phoneHref: "tel:+16045550142",
-  email: "quotes@harbourlinepainting.ca",
+  division: "Metro Vancouver interiors",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vancouver-strata-painters.pages.dev",
   region: "Metro Vancouver",
-  description:
-    "Suite repaints, turnovers between tenants, and common-area painting for strata councils and property managers across Metro Vancouver, scheduled around your residents. WorkSafeBC insured.",
+  description: "Interior painting in Metro Vancouver for homes, condos, offices and shops. Request a quote for a room, a rental suite between tenants or a strata common area.",
 } as const;
 
 export const nav = [
-  { label: "Services", href: "/#services" },
-  { label: "Why us", href: "/#why-us" },
   { label: "Process", href: "/#process" },
-  { label: "Projects", href: "/#projects" },
+  { label: "Paint Studio", href: "/#estimate" },
+  { label: "Services", href: "/#services" },
+  { label: "Planning", href: "/#why-us" },
   { label: "FAQ", href: "/#faq" },
   { label: "Service area", href: "/#service-area" },
 ] as const;
 
 export const hero = {
-  eyebrow: "Suite & common-area painting in Metro Vancouver",
-  title: "Painting for the suites and common areas in your building",
-  body: "We repaint single suites, turn units over between tenants, and paint the parts of a building that need it — a hallway, a lobby, a stairwell — for strata councils and property managers across Metro Vancouver.",
+  eyebrow: "Residential · Commercial · Strata",
+  title: "Interior painters in Metro Vancouver",
+  body: "From a single bedroom to an office, a rental suite between tenants or a shared strata lobby, we paint the spaces you use every day.",
 };
 
-export type Stat = {
-  /** Number the count-up animates to. */
-  to: number;
-  prefix?: string;
-  suffix?: string;
-  label: string;
-};
-
-/** Every figure here comes from copy already on the site. */
-export const proof: Stat[] = [
-  { to: 1, suffix: " business day", label: "to follow up on a quote request" },
-  { prefix: "24–", to: 48, suffix: " hr", label: "standard suite turnover" },
-  { to: 12, label: "Metro Vancouver municipalities served" },
-];
+export type Stat = { to: number; prefix?: string; suffix?: string; label: string };
 
 export const services = [
   {
-    icon: "door",
-    concern: "Between tenants",
-    title: "Suite turnover painting",
-    description:
-      "Move-out to move-in repaints scheduled around your leasing calendar, so vacant units spend less time off the market.",
+    concern: "Residential",
+    title: "House and condo painting",
+    description: "Repaint a single bedroom or carry a new colour through your home. Tell us which rooms to include and whether the ceilings, doors and trim need paint too.",
   },
   {
-    icon: "building",
-    concern: "One suite at a time",
-    title: "Single-suite repaints",
-    description:
-      "One apartment painted start to finish, vacant or lived-in, booked as its own job rather than as part of a building-wide project.",
+    concern: "Commercial",
+    title: "Office and retail painting",
+    description: "From a reception area to a shop interior, tell us where customers and staff need access and which hours work for your business.",
   },
   {
-    icon: "layers",
-    concern: "Parts of the building",
+    concern: "Rental properties",
+    title: "Suite repaints and tenant turnovers",
+    description: "Book a single apartment repaint or plan around a change of tenants. Share the move-out date and when you need the keys back.",
+  },
+  {
+    concern: "Strata",
     title: "Common-area painting",
-    description:
-      "A hallway, a lobby, a stairwell, or an amenity room — one area at a time, painted after hours or in phases to avoid disrupting residents.",
-  },
-  {
-    icon: "palette",
-    concern: "Bylaw consistency",
-    title: "Colour consulting & bylaw matching",
-    description:
-      "We keep every unit and common area we paint consistent with your strata's approved palette and finish specifications.",
+    description: "Request a quote for one shared space, such as a lobby or hallway. Include any approved colours and the access rules for residents.",
   },
 ] as const;
 
 export const reasons = [
-  {
-    icon: "calendar",
-    title: "Flexible scheduling",
-    description: "Evening, weekend, and phased scheduling built around tenant move dates.",
-  },
-  {
-    icon: "wind",
-    title: "Low-VOC, odour-conscious paint",
-    description: "Products chosen so occupied floors and adjacent suites aren't disrupted.",
-  },
-  {
-    icon: "user",
-    title: "One point of contact",
-    description:
-      "You deal directly with the painters doing the work — the same crew on every job, not a new one every time.",
-  },
-  {
-    icon: "percent",
-    title: "Per-suite pricing",
-    description: "Transparent per-suite rates for buildings with regular turnovers.",
-  },
-  {
-    icon: "timer",
-    title: "Fast turnaround",
-    description: "Standard suite turnovers completed in 24–48 hours to minimize vacancy days.",
-  },
+  { icon: "user", title: "Rooms and surfaces", description: "List the spaces and flag any holes, scuffs or peeling paint. A wall repaint and a full room with trim need different amounts of prep." },
+  { icon: "wind", title: "Colours and finishes", description: "Have a paint code or a strata colour schedule? Include it so we can check the colour and sheen for each surface." },
+  { icon: "calendar", title: "Access and timing", description: "Let us know about elevator bookings, business hours or a move-in deadline. We’ll check availability against those dates." },
 ] as const;
 
-export type TrustItem = { label: string; detail: string; placeholder?: boolean };
-
-/** What a council checks before it votes. */
-export const trust: TrustItem[] = [
-  {
-    label: "WorkSafeBC insured & licensed",
-    detail: "Full liability coverage with certificates provided directly to your office.",
-  },
-  {
-    label: "Liability coverage amount",
-    detail: "Add the policy limit and insurer (for example: $5M commercial general liability).",
-    placeholder: true,
-  },
-  {
-    label: "WorkSafeBC clearance letter",
-    detail: "Add the account number or confirm a current clearance letter is supplied with each quote.",
-    placeholder: true,
-  },
-  {
-    label: "Workmanship warranty",
-    detail: "Add the warranty length and what it covers.",
-    placeholder: true,
-  },
-  {
-    label: "References",
-    detail: "Add strata or property-manager references a council can call, with their permission.",
-    placeholder: true,
-  },
+export const checklist = [
+  { label: "Scope", detail: "Which areas and surfaces should the quote cover?" },
+  { label: "Approvals", detail: "When does council meet and who approves the colours?" },
+  { label: "Documents", detail: "Does council require proof of insurance, WorkSafeBC clearance or warranty terms?" },
 ];
 
 export const processSteps = [
-  {
-    title: "Request a quote",
-    description: "Tell us the building, the suite or area, and how often units turn over.",
-  },
-  {
-    title: "Site walkthrough",
-    description: "We assess scope, access, and any strata-specific requirements.",
-  },
-  {
-    title: "Council-ready quote",
-    description:
-      "A scoped quote you can table at your next council meeting — usually within one business day.",
-  },
-  {
-    title: "Scheduled painting",
-    description: "Work completed on your timeline — often within the same week.",
-  },
-  {
-    title: "Final walkthrough & sign-off",
-    description: "Final walkthrough with you before the next tenant arrives.",
-  },
+  { title: "Request a quote", description: "Send the address, rooms and preferred dates." },
+  { title: "Walk the space", description: "We check the surfaces, prep work and access with you." },
+  { title: "Review the quote", description: "Check which areas and finishes are included before you approve the work." },
+  { title: "Schedule the painting", description: "We agree on dates and access, then prep and paint the space." },
+  { title: "Check the finish", description: "Walk through the painted areas with us and point out any touch-ups." },
 ] as const;
 
 export type Project = {
@@ -198,75 +101,31 @@ export const projects: Project[] = [
 
 export type Faq = { q: string; a: string; placeholder?: boolean };
 
-/** Answers reuse statements already made on the site. */
 export const faqs: Faq[] = [
-  {
-    q: "Do you repaint whole buildings?",
-    a: "No. We take on single suites and individual parts of a building — a hallway, a lobby, a stairwell, an amenity room. We don't do full-building repaints.",
-  },
-  {
-    q: "Can you work around residents in an occupied building?",
-    a: "Yes. We offer evening, weekend, and phased scheduling. Hallways, lobbies, stairwells, and amenity rooms are painted after hours or in phases to avoid disrupting residents.",
-  },
-  {
-    q: "Will paint odour be a problem on occupied floors?",
-    a: "We use low-VOC, odour-conscious products chosen so occupied floors and adjacent suites aren't disrupted.",
-  },
-  {
-    q: "Are you insured, and can council get the paperwork?",
-    a: "We are WorkSafeBC insured and licensed, with full liability coverage. Certificates are provided directly to your office.",
-  },
-  {
-    q: "How quickly can we get a quote for our next council meeting?",
-    a: "We follow up on quote requests within one business day, and can typically schedule a walkthrough within the week.",
-  },
-  {
-    q: "How is work priced for buildings with regular turnovers?",
-    a: "We use transparent per-suite rates for buildings with regular turnovers.",
-  },
-  {
-    q: "Will the colours match our strata's approved palette?",
-    a: "Yes. We keep every unit and common area consistent with your strata's approved palette and finish specifications.",
-  },
-  {
-    q: "Who will council or our property manager deal with?",
-    a: "The painters doing the work. It's the same crew on every job, not a new one every time.",
-  },
-  {
-    q: "What warranty do you provide?",
-    a: "Add warranty terms here.",
-    placeholder: true,
-  },
+  { q: "Can I book just one room or condo?", a: "Yes. Tell us which room or suite you want painted and whether you want walls only or other surfaces included." },
+  { q: "What affects the price of interior painting?", a: "Room size, surface condition, ceiling height and trim all affect the work involved. Include those details for a quote specific to your space." },
+  { q: "Can you paint an office or shop while it’s open?", a: "Tell us your opening hours and which areas need to stay accessible. We’ll discuss whether the work can be split into stages before booking." },
+  { q: "Can you repaint between tenants?", a: "Yes. Send both move dates and the condition of the suite so we can check whether prep, painting and drying will fit the available time." },
+  { q: "Do you repaint entire strata buildings?", a: "No. We paint individual suites and common areas such as a hallway or lobby. We don’t take on full-building repaints." },
+  { q: "What should I send for a strata quote?", a: "Include the area, approved colour codes, access restrictions and any documents council needs to review. Add your meeting date if you have one." },
 ];
 
-export const cities = [
-  "Vancouver",
-  "Burnaby",
-  "Richmond",
-  "Surrey",
-  "Coquitlam",
-  "North Vancouver",
-  "New Westminster",
-  "Port Moody",
-  "Port Coquitlam",
-  "Langley",
-  "Delta",
-  "White Rock",
-] as const;
-
-/** Quote form options (shared by the form and the Pages Function copy). */
 export const quoteOptions = {
   buildingTypes: [
+    "House or townhouse",
+    "Individual condo or apartment",
+    "Office or retail space",
     "Strata condo building",
     "Townhouse complex",
     "Rental apartment building",
     "Mixed-use or commercial",
   ],
   scopes: [
+    "Home interior",
+    "Commercial interior",
     "Suite turnover (between tenants)",
     "Single-suite repaint",
-    "Common area (lobby, hallway, stairwell)",
-    "Amenity room",
+    "Common area (lobby or hallway)",
     "Not sure yet",
   ],
   timings: [
@@ -275,5 +134,5 @@ export const quoteOptions = {
     "In 3–6 months",
     "Planning for next year's budget",
   ],
-  roles: ["Strata council member", "Property manager", "Building owner", "Other"],
+  roles: ["Homeowner", "Business owner or manager", "Strata council member", "Property manager", "Building owner", "Other"],
 } as const;
