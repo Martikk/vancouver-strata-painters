@@ -1244,7 +1244,7 @@ body:has(.coast-dialog[open]) { overflow:hidden; }
 .story-scenes h3 span { color:#dec799; font:500 .9rem var(--font-text); margin-right:.65rem; }
 .story-scenes p { color:#dce6e0; max-width:40ch; margin-top:.65rem; }
 @media(prefers-reduced-motion:no-preference) {
-  html.js .coast-story:not(:has(.story-fallback)) { height:460svh; }
+  html.js .coast-story:not([data-failed]) { height:460svh; }
   html.js .coast-story:not(:has(.story-fallback)) .story-pin { position:sticky; top:0; height:100svh; padding-top:4.5rem; }
 }
 @media(max-width:56rem) {

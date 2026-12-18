@@ -257,7 +257,7 @@ export default function Process() {
     };
   },[motion,failed,setReady]);
 
-  return <section id="process" ref={section} className="coast-story on-dark" aria-labelledby="process-heading">
+  return <section id="process" data-failed={failed || undefined} ref={section} className="coast-story on-dark" aria-labelledby="process-heading">
     <div className="story-pin">
       <div className="story-media" aria-hidden="true">
         {motion && !failed ? <video ref={film} onError={()=>setFailed(true)} muted playsInline preload="none" src="/video/coast-room.mp4" poster="/img/coast-start.webp" /> : <div className="story-day" />}
