@@ -121,7 +121,7 @@ export default function Calculator({onChange}:{onChange:(flags:boolean[])=>void}
               </div>)}
             </>}
           </div>
-          <p className="mt-5 text-small text-white/85">Based on published local rates for labour and two coats of paint. This is a budget guide, not a Harbourline quote.</p>
+          <p className="mt-5 text-small text-white/85">Based on published local rates for labour and two coats of paint. This is a budget guide, not a Paint604 quote.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             {!error && <Button variant="inverse" disabled={pdf==="busy"} onClick={savePdf}>
               <Download size={16} aria-hidden="true"/>{pdf==="busy" ? "Preparing…" : "Download PDF"}

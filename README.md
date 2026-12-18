@@ -1,4 +1,4 @@
-# Harbourline Painting — strata & rental painting site
+# Paint604 — Metro Vancouver interior painting
 
 Next.js (App Router, static export) + Tailwind CSS v4. Hosted on Cloudflare Pages; the only server code is the quote-form function in `functions/api/quote.ts`.
 
@@ -29,7 +29,7 @@ Put `hero.jpg`, `project-1-before.jpg`, `project-1-after.jpg` (and so on) in `im
 
 - Build command: `npm run build` — output directory: `out`
 - Environment variables (Production and Preview):
-  - `NEXT_PUBLIC_SITE_URL` — the live origin, e.g. `https://www.example.ca`
+  - `NEXT_PUBLIC_SITE_URL` — the live origin, e.g. `https://paint604.ca`
   - `RESEND_API_KEY`, `QUOTE_TO_EMAIL`, `QUOTE_FROM_EMAIL` — deliver leads by email, and/or
   - `QUOTE_WEBHOOK_URL` — POST each lead as JSON
   - `TURNSTILE_SECRET_KEY` — optional invisible Turnstile check

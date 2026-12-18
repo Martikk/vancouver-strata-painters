@@ -1,4 +1,4 @@
-# Интерактивная гостиная Harbourline
+# Интерактивная гостиная Paint604
 
 ## Анализ
 
@@ -50,7 +50,7 @@ Paint Studio расположен сразу за процессом, чтобы
 
 Для повторной сборки сцены из корня проекта нужен отдельный Python 3.11 с bpy==4.2.0 и numpy==1.26.4 для моделирования, рендера Cycles и экспорта двоичных массивов. Зависимостей сайта они не добавляют.
 
-    EXPORT=1 SAVE=/tmp/Harbourline.blend WIDTH=990 SPP=12 FRAMES="235 288 108" python scripts/room/coast.py
+    EXPORT=1 SAVE=/tmp/Paint604.blend WIDTH=990 SPP=12 FRAMES="235 288 108" python scripts/room/coast.py
 
 В модели 288 кадров при 12 кадрах в секунду. Интерактивный просмотр интерполирует соседние положения. Фон за окном упакован в файл Blender. Для обновления вида на сайте также скопируйте scripts/room/inlet.webp в public/img/coast-view.webp.
 
@@ -60,7 +60,7 @@ Paint Studio расположен сразу за процессом, чтобы
 
 Исходные карты цвета, нормалей и шероховатости в scripts/room/materials взяты из [Rough Linen](https://polyhaven.com/a/rough_linen) и [Wood Table 001](https://polyhaven.com/a/wood_table_001) от Poly Haven по [CC0](https://polyhaven.com/license). Для повторной сборки запустите из корня проекта
 
-    CAPTURE=1 EXPORT=1 SAVE=/tmp/Harbourline-Cycles.blend WIDTH=1440 SPP=8 FRAMES='' python scripts/room/coast.py
+    CAPTURE=1 EXPORT=1 SAVE=/tmp/Paint604-Cycles.blend WIDTH=1440 SPP=8 FRAMES='' python scripts/room/coast.py
     node -e 'require("sharp")("scripts/room/materials/rough_linen_nor_gl.jpg").resize(512).webp({quality:88}).toFile("public/img/weave.webp")'
 
 Тексты, ссылки, порядок разделов и адреса страниц сохранены.
@@ -95,3 +95,11 @@ Paint Studio расположен сразу за процессом, чтобы
 - /vancouver-condo-painting-preparation helps coordinate access and handover.
 - /choosing-interior-paint-vancouver explains sheen and sample checks.
 - Article markup distinguishes editorial content from service pages. Each new URL has a canonical, sitemap entry and internal links. robots.txt allows crawling /thanks so its noindex directive can be read.
+
+## Paint604
+
+- Paint604 replaces the provisional name in navigation, footer, print, quote subject, metadata, structured data, guides and estimates so customers see the same business throughout.
+- The P mark in /paint604.svg, favicon, PDF and refreshed share image replaces the H. The image URL includes a version to refresh cached previews.
+- https://paint604.ca is the default origin for canonical links, robots, sitemap, schema and PDF links. Existing paths are unchanged.
+- The PDF filename and optional analytics preference use the new brand. Hosting identifiers and mail transport settings remain unchanged.
+- The footer now includes homes and commercial interiors alongside strata work. The structured business profile uses the same logo as the header.

@@ -11,7 +11,7 @@ import { processSteps, services, site, checklist } from "@/content/site";
 export const metadata: Metadata = {
   title: "One-Page Council Summary",
   description:
-    "A printable one-page summary of Harbourline Painting's strata services, process and planning checklist to bring to your council meeting.",
+    "A printable one-page summary of Paint604's strata services, process and planning checklist to bring to your council meeting.",
   alternates: { canonical: "/summary" },
   openGraph: { url: "/summary", title: "One-Page Council Summary" },
 };

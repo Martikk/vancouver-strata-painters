@@ -2,9 +2,9 @@
 
 ## Local search review
 
-This is a qualitative review of public service pages. It does not establish search volume, market share, pricing or Harbourline’s credentials.
+This is a qualitative review of public service pages. It does not establish search volume, market share, pricing or Paint604’s credentials.
 
-| Local example | What a visitor can learn | Decision for Harbourline |
+| Local example | What a visitor can learn | Decision for Paint604 |
 | --- | --- | --- |
 | [Yaletown Painting](https://www.yaletownpainting.com/) | Households and businesses can identify their property type, including condos, offices and retail. | Lead with interior painting and put homes and commercial spaces beside rental and strata work. Exclude exteriors. |
 | [Rent Ready in White Rock](https://rent-ready.ca/our-services/) | A rental repaint sits within a wider handover between tenants. | Ask for move-out and key return dates. Keep the offer limited to painting. |
@@ -62,7 +62,7 @@ The hero now uses a generated room visualisation with separate back and side wal
 
 The new #estimate anchor between Services and Planning gives visitors a budget before asking them for contact details. The header, desktop hero and mobile action bar link to it. The council handout stays available under Planning, in mobile navigation and in the footer. No page URLs changed.
 
-[Even Better Painting](https://ebpainting.ca/painting-pricing-vancouver/) publishes separate local ranges for four surfaces, including labour and two coats. The calculator follows that one schedule so visitors can reproduce the arithmetic. [Horizon Painting](https://horizonpainting.ca/painting-cost-vancouver/) lists a higher wall range. These are different companies with different scopes. This is neither a market average nor an approved Harbourline price list. Replace assumptions and explanatory copy together once pricing is confirmed. No price is written to business schema.
+[Even Better Painting](https://ebpainting.ca/painting-pricing-vancouver/) publishes separate local ranges for four surfaces, including labour and two coats. The calculator follows that one schedule so visitors can reproduce the arithmetic. [Horizon Painting](https://horizonpainting.ca/painting-cost-vancouver/) lists a higher wall range. These are different companies with different scopes. This is neither a market average nor an approved Paint604 price list. Replace assumptions and explanatory copy together once pricing is confirmed. No price is written to business schema.
 
 The form receives an editable note when a visitor follows the estimate CTA. Nothing is submitted by the calculator. Retain the direct quote link for projects that need assessment.
 

@@ -1,7 +1,7 @@
 export const site = {
-  name: "Harbourline Painting",
+  name: "Paint604",
   division: "Metro Vancouver interiors",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vancouver-strata-painters.pages.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://paint604.ca",
   region: "Metro Vancouver",
   description: "Interior painting in Metro Vancouver for homes, condos, offices and shops. Request a quote for a room, a rental suite between tenants or a strata common area.",
 } as const;
