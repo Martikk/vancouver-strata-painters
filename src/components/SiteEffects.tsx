@@ -112,6 +112,20 @@ export default function SiteEffects() {
       cleanups.push(() => spyObserver.disconnect());
     }
 
+    const started = new Set<string>();
+    const start = (event: Event) => {
+      if (!event.isTrusted) return;
+      const el = event.target;
+      if (!(el instanceof Element)) return;
+      const name = el.closest("#estimate") ? "estimate_start" : el.closest("#quote form") ? "quote_start" : "";
+      if (name && !started.has(name)) {
+        started.add(name);
+        track(name);
+      }
+    };
+    document.addEventListener("input", start);
+    cleanups.push(() => document.removeEventListener("input", start));
+
     // Analytics on CTA clicks, and close the mobile menu after a tap
     const onClick = (event: MouseEvent) => {
       const target = event.target as Element | null;

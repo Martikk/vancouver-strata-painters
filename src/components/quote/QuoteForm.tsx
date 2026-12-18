@@ -4,11 +4,11 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CircleAlert } from "lucide-react";
 import Button from "@/components/ui/Button";
 import FormField, { ChoiceGroup } from "@/components/ui/FormField";
-import { quoteOptions, site } from "@/content/site";
+import { quoteOptions } from "@/content/site";
 import { track } from "@/lib/analytics";
 
 const STEPS = [
-  { key: "building", title: "Your building" },
+  { key: "building", title: "Your property" },
   { key: "scope", title: "Scope of work" },
   { key: "timing", title: "Timing" },
   { key: "contact", title: "Your details" },
@@ -194,8 +194,7 @@ export default function QuoteForm() {
         </svg>
         <h3 className="text-h3">Request received</h3>
         <p className="max-w-[48ch] text-muted">
-          We&apos;ll follow up within one business day to schedule a walkthrough for your
-          building.
+          We’ll contact you to discuss your painting project.
         </p>
         <Button href="/summary" variant="secondary" track="council_summary" trackLocation="quote_success">
           Get the one-page council summary
@@ -240,16 +239,7 @@ export default function QuoteForm() {
               Your request didn&apos;t send. Nothing you entered has been lost.
             </p>
             <p className="mt-1 text-muted">
-              Check your connection and press “Send quote request” again. If it keeps failing,
-              call{" "}
-              <a className="link" href={site.phoneHref}>
-                {site.phoneDisplay}
-              </a>{" "}
-              or email{" "}
-              <a className="link" href={`mailto:${site.email}`}>
-                {site.email}
-              </a>
-              .
+              Check your connection and press “Send quote request” again.
             </p>
           </div>
         </div>
@@ -286,7 +276,7 @@ export default function QuoteForm() {
             <FormField id="building" label="Building name or address" error={errors.building} required>
               {(control) => <input type="text" autoComplete="street-address" required {...control} />}
             </FormField>
-            <FormField id="units" label="Units" hint="A rough count is fine.">
+            <FormField id="units" label="Units" hint="For multi-unit jobs.">
               {(control) => <input type="number" inputMode="numeric" min={1} max={5000} {...control} />}
             </FormField>
           </div>

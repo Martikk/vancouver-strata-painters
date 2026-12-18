@@ -1,4 +1,4 @@
-import { cities, faqs, services, site } from "@/content/site";
+import { faqs, services, site } from "@/content/site";
 
 /** JSON-LD for the home page. Placeholder content is never included. */
 export function structuredData() {
@@ -12,10 +12,8 @@ export function structuredData() {
         name: site.name,
         description: site.description,
         url: site.url,
-        telephone: site.phoneHref.replace("tel:", ""),
-        email: site.email,
         image: `${site.url}/og.png`,
-        areaServed: cities.map((name) => ({ "@type": "City", name })),
+        areaServed: { "@type": "AdministrativeArea", name: site.region },
         address: { "@type": "PostalAddress", addressRegion: "BC", addressCountry: "CA" },
       },
       ...services.map((service) => ({

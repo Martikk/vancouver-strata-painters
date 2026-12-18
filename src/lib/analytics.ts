@@ -26,7 +26,7 @@ export function track(event: string, props: Props = {}): void {
   try {
     (window.dataLayer ??= []).push({ event, ...props });
     window.plausible?.(event, { props });
-    window.gtag?.("event", event, props);
+    window.gtag?.("event", event === "quote_submit_success" ? "generate_lead" : event, props);
   } catch {
     // Analytics must never break the page.
   }
