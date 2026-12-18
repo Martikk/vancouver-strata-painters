@@ -49,6 +49,8 @@ export default function Process() {
     const detail=root.querySelector<HTMLElement>(".story-detail")!;
     const pin=root.querySelector<HTMLElement>(".story-pin")!;
     let render:Awaited<ReturnType<typeof coastalScene>>|undefined;
+    const touch=matchMedia("(pointer: coarse)");
+    let entryProgress=NaN;
     let lighting=-1;
     const paints=new Float32Array(16);
     let first=true,needsFinalPaint=false;
@@ -108,7 +110,17 @@ export default function Process() {
         const textX=text.left+parseFloat(padding.paddingLeft);
         const textY=text.top+parseFloat(padding.paddingTop);
         const ease=(n:number)=>{const x=clamp(n);return x*x*(3-2*x);};
-        const entry=ease(window.scrollY / Math.max(1,hero.offsetTop+start.height));
+        // Filter small bursts from touch scrolling without delaying native scroll.
+        // Converge at the pinned boundary so the room never trails into the copy.
+        const delta=Math.min(48,Math.max(0,now-previous));
+        previous=now;
+        const heroOffset=hero.offsetTop;
+        const progress=clamp(window.scrollY / Math.max(1,heroOffset+start.height));
+        if(touch.matches && Number.isFinite(entryProgress) && Math.abs(progress-entryProgress)<.18){
+          entryProgress+=(progress-entryProgress)*(1-Math.exp(-delta/32));
+          if(Math.abs(progress-entryProgress)<.0002) entryProgress=progress;
+        }else entryProgress=progress;
+        const entry=ease(entryProgress);
         const landing=Math.max(90,height*.26);
         const studioMix=ease((height-box.bottom)/Math.max(1,height-landing));
         const w=Math.min(media.width,media.height*1.5);
@@ -122,8 +134,11 @@ export default function Process() {
         // following the placeholder up from the bottom of the viewport.
         const dock=landing+end.top-box.bottom;
         const docked=studioMix===1;
-        const heroTop=hero.offsetTop+(start.height-heroWidth/1.5)/2;
-        const top=mix(heroTop,y,docked?end.top:dock);
+        const heroTop=heroOffset+(start.height-heroWidth/1.5)/2;
+        // Match the velocity of the scrolling slot over the final few pixels.
+        const remaining=box.bottom-landing;
+        const settle=Math.min(64,height*.08);
+        const top=mix(heroTop,y,docked?end.top:dock+remaining*ease(1-remaining/settle));
         // Move the entire comparison plane together, including the focus ring.
         const attached=studioMix>0 && !options.photoOpen;
         if(plane.classList.contains("attached")!==attached)
@@ -150,8 +165,6 @@ export default function Process() {
         // before the canvas reaches its top edge, in either direction.
         const photoGap=end.top-(top+width/1.5);
         canvas.style.opacity=String(options.photoOpen?ease(photoGap/96):1);
-        const delta=Math.max(0,Math.min(65,now-previous));
-        previous=now;
         // Closed-form critically damped tracking keeps velocity continuous
         // across wheel ticks and changes of direction at different frame rates.
         // One continuous timeline avoids resetting camera velocity at the seams.
@@ -198,8 +211,8 @@ export default function Process() {
           lastDraw=current;
         }
         needsFinalPaint=changing;
-        canvas.hidden=false;
-        if(moving||changing)schedule();
+        if(canvas.hidden)canvas.hidden=false;
+        if(moving||changing||entryProgress!==progress)schedule();
       }else if (video.readyState>=1 && !video.seeking && Math.abs(second-requested)>.025) {
         video.currentTime=second;
         requested=second;
