@@ -1357,11 +1357,11 @@ body:has(.room-flight:not([hidden])) .coast-hero::before { z-index:2; pointer-ev
 .studio-controls {container:studio / inline-size;}
 .studio-title {margin-bottom:2rem;}
 .studio-title h2 {font-size:clamp(2rem,3.1vw,3.2rem);margin:1rem 0;}
-html.js #estimate > div { display:grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); grid-template-rows:auto auto 1fr auto; }
+html.js #estimate > div { --studio-gap:clamp(1rem,1.7vw,1.5rem); display:grid; column-gap:var(--studio-gap); grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); grid-template-rows:auto auto 1fr auto; }
 html.js #estimate .estimate-layout { display:contents; }
 html.js #estimate .studio-title {grid-area:1/2; padding:1rem 0 0 3vw;}
 html.js #estimate .estimate-inputs {grid-area:2/2; border-radius:28px; background:#e9e4d8;}
-html.js #estimate .estimate-result {grid-area:3/2; display:block;}
+html.js #estimate .estimate-result {grid-area:3/2; display:block; margin-top:var(--studio-gap);}
 html.js #estimate .paint-preview {grid-area:1/1/4/2;align-self:start;}
 html.js #estimate details {grid-column:1/-1;}
 @media(max-width:56rem){
