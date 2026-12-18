@@ -55,8 +55,7 @@ export default function Footer() {
         </div>
 
         <p className="mt-12 border-t border-white/20 pt-6 text-caption text-white/85">
-          © {new Date().getFullYear()} {site.name}. Serving Metro Vancouver strata councils and
-          property managers.
+          © {new Date().getFullYear()} {site.name}. Interior painting for homes, businesses and strata properties across Metro Vancouver.
         </p>
         <Wordmark>{site.name}</Wordmark>
         <AnalyticsChoice />

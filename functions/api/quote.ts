@@ -145,7 +145,7 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
           from: env.QUOTE_FROM_EMAIL,
           to: [env.QUOTE_TO_EMAIL],
           reply_to: lead.email,
-          subject: `Quote request: ${lead.building} (${lead.building_type})`,
+          subject: `Paint604 quote request: ${lead.building} (${lead.building_type})`,
           text: toText(lead),
         }),
       }),

@@ -14,7 +14,7 @@ export async function downloadEstimate(area: string, total: string, rows: Row[])
     page.drawText(value,{x,y,size,font,color});
   doc.setTitle(site.name + " | Interior painting budget");
   page.drawRectangle({x:0,y:603,width:612,height:189,color:green});
-  page.drawSvgPath("M13 12h9v16c8-4 12 5 20 0V12h9v39h-9V36c-8 5-12-4-20 0v15h-9z",{x:39,y:770,scale:.6,color:stone});
+  page.drawSvgPath("M15 12H35C56 12 56 41 35 41H25V53H15V23H25V32H35C43 32 43 21 35 21H15Z",{x:39,y:770,scale:.6,color:stone});
   text(site.name,88,746,18,serif,stone);
   text(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Vancouver",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),495,746,11,sans,stone);
   text("Interior painting budget",46,682,36,serif,stone);
@@ -48,7 +48,7 @@ export async function downloadEstimate(area: string, total: string, rows: Row[])
   const url=URL.createObjectURL(new Blob([new Uint8Array(bytes)],{type:"application/pdf"}));
   const link=document.createElement("a");
   link.href=url;
-  link.download="Harbourline-painting-budget.pdf";
+  link.download="Paint604-painting-budget.pdf";
   link.click();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
 }

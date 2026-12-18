@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const id = process.env.NEXT_PUBLIC_GA4_ID;
-const key = "harbourline-analytics";
+const key = "paint604-analytics";
 
 export default function AnalyticsChoice() {
   const [allowed, setAllowed] = useState(false);

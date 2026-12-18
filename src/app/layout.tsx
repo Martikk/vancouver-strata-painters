@@ -38,9 +38,9 @@ export const metadata: Metadata = {
     url: "/",
     title: `Interior Painters in Metro Vancouver | ${site.name}`,
     description: site.description,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}: interior painting in Metro Vancouver` }],
+    images: [{ url: "/og.png?v=paint604", width: 1200, height: 630, alt: `${site.name}: interior painting in Metro Vancouver` }],
   },
-  twitter: { card: "summary_large_image", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", images: ["/og.png?v=paint604"] },
   formatDetection: { telephone: false },
 };
 

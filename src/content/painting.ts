@@ -71,7 +71,7 @@ export const guides = [
       ["An 800 sq ft condo","Walls alone come to $1,600–$2,400. Adding 800 sq ft of flat ceilings at $1–$2 adds $800–$1,600. That puts walls and ceilings together at $2,400–$4,000 before tax, excluding doors and trim. Leave out any rooms that will stay as they are."],
       ["Measure trim separately","For 90 linear feet of baseboard, allow another $90–$180 at $1–$2 per foot. Measure along each run and skip door openings. Ask whether window casings and frames are separate items."],
       ["Comparing bids","Ask each painter to list patching, primer, product, coat count, parking and furniture handling. A tall stairwell or a corridor lined with doors needs a walkthrough because floor area alone misses much of the labour."]
-    ], question:"Are these Harbourline prices?",answer:"These examples use another local painter’s public rates as a planning reference. Request a written quote for your actual scope.",
+    ], question:"Are these Paint604 prices?",answer:"These examples use another local painter’s public rates as a planning reference. Request a written quote for your actual scope.",
     source:"https://ebpainting.ca/painting-pricing-vancouver/",reference:"Even Better Painting pricing guide"
   },
   {
